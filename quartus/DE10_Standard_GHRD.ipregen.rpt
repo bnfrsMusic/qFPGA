@@ -1,0 +1,476 @@
+IP Upgrade report for DE10_Standard_GHRD
+Wed Nov 25 02:23:20 2026
+Quartus Prime Version 18.0.0 Build 614 04/24/2018 SJ Standard Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. IP Upgrade Summary
+  3. Successfully Upgraded IP Components
+  4. IP Upgrade Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2018  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------+
+; IP Upgrade Summary                                                             ;
++------------------------------+-------------------------------------------------+
+; IP Components Upgrade Status ; Passed - Wed Nov 25 02:23:20 2026               ;
+; Quartus Prime Version        ; 18.0.0 Build 614 04/24/2018 SJ Standard Edition ;
+; Revision Name                ; DE10_Standard_GHRD                              ;
+; Top-level Entity Name        ; DE10_Standard_GHRD                              ;
+; Family                       ; Cyclone V                                       ;
++------------------------------+-------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Successfully Upgraded IP Components                                                                                                                                         ;
++-------------+------------------------------+---------+-------------------------------------+--------------------------------+-------------------------------------+---------+
+; Entity Name ; Component Name               ; Version ; Original Source File                ; Generation File Path           ; New Source File                     ; Message ;
++-------------+------------------------------+---------+-------------------------------------+--------------------------------+-------------------------------------+---------+
+; soc_system  ; Qsys                         ; 16.1    ; soc_system/synthesis/soc_system.qip ; soc_system.qsys                ; soc_system/synthesis/soc_system.qip ;         ;
+; hps_reset   ; In-System Sources and Probes ; 16.1    ; ip/altsource_probe/hps_reset.qip    ; ip/altsource_probe/hps_reset.v ; ip/altsource_probe/hps_reset.qip    ;         ;
++-------------+------------------------------+---------+-------------------------------------+--------------------------------+-------------------------------------+---------+
+
+
++---------------------+
+; IP Upgrade Messages ;
++---------------------+
+Info (11902): Backing up file "soc_system.qsys" to "soc_system.BAK.qsys"
+Info (11902): Backing up file "soc_system/synthesis/soc_system.v" to "soc_system.BAK.v"
+Info (11837): Started upgrading IP component Qsys with file "soc_system.qsys"
+Info: 2026.11.25.02:22:14 Info: Starting to upgrade the IP cores in the Platform Designer system
+Info: 2026.11.25.02:22:14 Info: Finished upgrading the ip cores
+Info: 2026.11.25.02:22:23 Info: Saving generation log to /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system
+Info: 2026.11.25.02:22:23 Info: Starting: Create simulation model
+Info: 2026.11.25.02:22:23 Info: Loading DE10_Standard_GHRD
+Info: 2026.11.25.02:22:23 Info: Reading input file
+Info: 2026.11.25.02:22:23 Info: Adding ILC [interrupt_latency_counter 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module ILC
+Info: 2026.11.25.02:22:23 Info: Adding button_pio [altera_avalon_pio 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module button_pio
+Info: 2026.11.25.02:22:23 Info: Adding clk_0 [clock_source 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module clk_0
+Info: 2026.11.25.02:22:23 Info: Adding dipsw_pio [altera_avalon_pio 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module dipsw_pio
+Info: 2026.11.25.02:22:23 Info: Adding f2sdram_only_master [altera_jtag_avalon_master 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module f2sdram_only_master
+Info: 2026.11.25.02:22:23 Info: Adding fpga_only_master [altera_jtag_avalon_master 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module fpga_only_master
+Info: 2026.11.25.02:22:23 Info: Adding hps_0 [altera_hps 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module hps_0
+Info: 2026.11.25.02:22:23 Info: Adding hps_only_master [altera_jtag_avalon_master 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module hps_only_master
+Info: 2026.11.25.02:22:23 Info: Adding jtag_uart [altera_avalon_jtag_uart 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module jtag_uart
+Info: 2026.11.25.02:22:23 Info: Adding led_pio [altera_avalon_pio 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module led_pio
+Info: 2026.11.25.02:22:23 Info: Adding mm_bridge_0 [altera_avalon_mm_bridge 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module mm_bridge_0
+Info: 2026.11.25.02:22:23 Info: Adding sysid_qsys [altera_avalon_sysid_qsys 18.0]
+Info: 2026.11.25.02:22:23 Info: Parameterizing module sysid_qsys
+Info: 2026.11.25.02:22:23 Info: Building connections
+Info: 2026.11.25.02:22:23 Info: Parameterizing connections
+Info: 2026.11.25.02:22:23 Info: Validating
+Info: 2026.11.25.02:22:25 Info: Done reading input file
+Info: 2026.11.25.02:22:26 Info: soc_system.button_pio: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: 2026.11.25.02:22:26 Info: soc_system.dipsw_pio: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: 2026.11.25.02:22:26 Info: soc_system.hps_0: HPS Main PLL counter settings: n = 0  m = 73
+Info: 2026.11.25.02:22:26 Info: soc_system.hps_0: HPS peripherial PLL counter settings: n = 0  m = 39
+Warning: 2026.11.25.02:22:26 Warning: soc_system.hps_0: "QSPI clock frequency" (desired_qspi_clk_mhz) requested 400.0 MHz, but only achieved 370.0 MHz
+Warning: 2026.11.25.02:22:26 Warning: soc_system.hps_0: 1 or more output clock frequencies cannot be achieved precisely, consider revising desired output clock frequencies.
+Info: 2026.11.25.02:22:26 Info: soc_system.jtag_uart: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+Info: 2026.11.25.02:22:26 Info: soc_system.sysid_qsys: System ID is not assigned automatically. Edit the System ID parameter to provide a unique ID
+Info: 2026.11.25.02:22:26 Info: soc_system.sysid_qsys: Time stamp will be automatically updated when this component is generated.
+Info: 2026.11.25.02:22:27 Info: soc_system: Generating soc_system "soc_system" for SIM_VERILOG
+Info: 2026.11.25.02:22:28 Info: Interconnect is inserted between master hps_0.h2f_lw_axi_master and slave mm_bridge_0.s0 because the master is of type axi and the slave is of type avalon.
+Info: 2026.11.25.02:22:29 Info: Interconnect is inserted between master hps_only_master.master and slave hps_0.f2h_axi_slave because the master is of type avalon and the slave is of type axi.
+Info: 2026.11.25.02:22:29 Info: Interconnect is inserted between master f2sdram_only_master.master and slave hps_0.f2h_sdram0_data because the master has address signal 32 bit wide, but the slave is 27 bit wide.
+Info: 2026.11.25.02:22:29 Info: Interconnect is inserted between master f2sdram_only_master.master and slave hps_0.f2h_sdram0_data because the master has readdata signal 32 bit wide, but the slave is 256 bit wide.
+Info: 2026.11.25.02:22:29 Info: Interconnect is inserted between master f2sdram_only_master.master and slave hps_0.f2h_sdram0_data because the master has writedata signal 32 bit wide, but the slave is 256 bit wide.
+Info: 2026.11.25.02:22:29 Info: Interconnect is inserted between master f2sdram_only_master.master and slave hps_0.f2h_sdram0_data because the master has byteenable signal 4 bit wide, but the slave is 32 bit wide.
+Warning: 2026.11.25.02:22:29 Warning: hps_0.f2h_irq0: Cannot connect clock for irq_mapper_001.sender
+Warning: 2026.11.25.02:22:29 Warning: hps_0.f2h_irq0: Cannot connect reset for irq_mapper_001.sender
+Warning: 2026.11.25.02:22:29 Warning: hps_0.f2h_irq1: Cannot connect clock for irq_mapper_002.sender
+Warning: 2026.11.25.02:22:29 Warning: hps_0.f2h_irq1: Cannot connect reset for irq_mapper_002.sender
+Info: 2026.11.25.02:22:31 Info: ILC: "soc_system" instantiated interrupt_latency_counter "ILC"
+Info: 2026.11.25.02:22:31 Info: button_pio: Starting RTL generation for module 'soc_system_button_pio'
+Info: 2026.11.25.02:22:31 Info: button_pio:   Generation command is [exec /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/bin/perl -I /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/europa -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/perl_lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_button_pio --dir=/tmp/alt0782_2133967070234458147.dir/0003_button_pio_gen/ --quartus_dir=/home/ayush/intelFPGA_lite/18.0/quartus --verilog --config=/tmp/alt0782_2133967070234458147.dir/0003_button_pio_gen//soc_system_button_pio_component_configuration.pl  --do_build_sim=1    --sim_dir=/tmp/alt0782_2133967070234458147.dir/0003_button_pio_gen
+Info: 2026.11.25.02:22:31 Info: button_pio: Done RTL generation for module 'soc_system_button_pio'
+Info: 2026.11.25.02:22:31 Info: button_pio: "soc_system" instantiated altera_avalon_pio "button_pio"
+Info: 2026.11.25.02:22:31 Info: dipsw_pio: Starting RTL generation for module 'soc_system_dipsw_pio'
+Info: 2026.11.25.02:22:31 Info: dipsw_pio:   Generation command is [exec /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/bin/perl -I /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/europa -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/perl_lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_dipsw_pio --dir=/tmp/alt0782_2133967070234458147.dir/0004_dipsw_pio_gen/ --quartus_dir=/home/ayush/intelFPGA_lite/18.0/quartus --verilog --config=/tmp/alt0782_2133967070234458147.dir/0004_dipsw_pio_gen//soc_system_dipsw_pio_component_configuration.pl  --do_build_sim=1    --sim_dir=/tmp/alt0782_2133967070234458147.dir/0004_dipsw_pio_gen
+Info: 2026.11.25.02:22:31 Info: dipsw_pio: Done RTL generation for module 'soc_system_dipsw_pio'
+Info: 2026.11.25.02:22:31 Info: dipsw_pio: "soc_system" instantiated altera_avalon_pio "dipsw_pio"
+Info: 2026.11.25.02:22:31 Info: f2sdram_only_master: "soc_system" instantiated altera_jtag_avalon_master "f2sdram_only_master"
+Info: 2026.11.25.02:22:31 Info: hps_0: "Running  for module: hps_0"
+Info: 2026.11.25.02:22:31 Info: hps_0: HPS Main PLL counter settings: n = 0  m = 73
+Info: 2026.11.25.02:22:31 Info: hps_0: HPS peripherial PLL counter settings: n = 0  m = 39
+Warning: 2026.11.25.02:22:31 Warning: hps_0: "QSPI clock frequency" (desired_qspi_clk_mhz) requested 400.0 MHz, but only achieved 370.0 MHz
+Warning: 2026.11.25.02:22:31 Warning: hps_0: 1 or more output clock frequencies cannot be achieved precisely, consider revising desired output clock frequencies.
+Info: 2026.11.25.02:22:32 Info: hps_0: "soc_system" instantiated altera_hps "hps_0"
+Info: 2026.11.25.02:22:32 Info: jtag_uart: Starting RTL generation for module 'soc_system_jtag_uart'
+Info: 2026.11.25.02:22:32 Info: jtag_uart:   Generation command is [exec /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/bin/perl -I /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/europa -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/perl_lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart -- /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart/generate_rtl.pl --name=soc_system_jtag_uart --dir=/tmp/alt0782_2133967070234458147.dir/0005_jtag_uart_gen/ --quartus_dir=/home/ayush/intelFPGA_lite/18.0/quartus --verilog --config=/tmp/alt0782_2133967070234458147.dir/0005_jtag_uart_gen//soc_system_jtag_uart_component_configuration.pl  --do_build_sim=1    --sim_dir=/tmp/alt0782_2133967070234458147.dir/0005_jtag_uart_gen
+Info: 2026.11.25.02:22:32 Info: jtag_uart: Done RTL generation for module 'soc_system_jtag_uart'
+Info: 2026.11.25.02:22:32 Info: jtag_uart: "soc_system" instantiated altera_avalon_jtag_uart "jtag_uart"
+Info: 2026.11.25.02:22:32 Info: led_pio: Starting RTL generation for module 'soc_system_led_pio'
+Info: 2026.11.25.02:22:32 Info: led_pio:   Generation command is [exec /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/bin/perl -I /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/europa -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/perl_lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_led_pio --dir=/tmp/alt0782_2133967070234458147.dir/0006_led_pio_gen/ --quartus_dir=/home/ayush/intelFPGA_lite/18.0/quartus --verilog --config=/tmp/alt0782_2133967070234458147.dir/0006_led_pio_gen//soc_system_led_pio_component_configuration.pl  --do_build_sim=1    --sim_dir=/tmp/alt0782_2133967070234458147.dir/0006_led_pio_gen
+Info: 2026.11.25.02:22:32 Info: led_pio: Done RTL generation for module 'soc_system_led_pio'
+Info: 2026.11.25.02:22:32 Info: led_pio: "soc_system" instantiated altera_avalon_pio "led_pio"
+Info: 2026.11.25.02:22:32 Info: mm_bridge_0: "soc_system" instantiated altera_avalon_mm_bridge "mm_bridge_0"
+Info: 2026.11.25.02:22:32 Info: sysid_qsys: "soc_system" instantiated altera_avalon_sysid_qsys "sysid_qsys"
+Info: 2026.11.25.02:22:32 Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:22:32 Info: mm_interconnect_0: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_0"
+Info: 2026.11.25.02:22:33 Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:22:33 Info: avalon_st_adapter_001: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:22:33 Info: avalon_st_adapter_002: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:22:33 Info: avalon_st_adapter_003: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:22:33 Info: avalon_st_adapter_004: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:22:33 Info: avalon_st_adapter_005: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:22:33 Info: mm_interconnect_1: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_1"
+Info: 2026.11.25.02:22:33 Info: mm_interconnect_2: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_2"
+Info: 2026.11.25.02:22:33 Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:22:33 Info: mm_interconnect_3: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_3"
+Info: 2026.11.25.02:22:33 Info: irq_mapper: "soc_system" instantiated altera_irq_mapper "irq_mapper"
+Info: 2026.11.25.02:22:33 Info: irq_mapper_001: "soc_system" instantiated altera_irq_mapper "irq_mapper_001"
+Info: 2026.11.25.02:22:33 Info: irq_mapper_002: "soc_system" instantiated altera_irq_mapper "irq_mapper_002"
+Info: 2026.11.25.02:22:33 Info: rst_controller: "soc_system" instantiated altera_reset_controller "rst_controller"
+Info: 2026.11.25.02:22:33 Info: jtag_phy_embedded_in_jtag_master: "f2sdram_only_master" instantiated altera_jtag_dc_streaming "jtag_phy_embedded_in_jtag_master"
+Info: 2026.11.25.02:22:33 Info: timing_adt: "f2sdram_only_master" instantiated timing_adapter "timing_adt"
+Info: 2026.11.25.02:22:33 Info: fifo: "f2sdram_only_master" instantiated altera_avalon_sc_fifo "fifo"
+Info: 2026.11.25.02:22:33 Info: b2p: "f2sdram_only_master" instantiated altera_avalon_st_bytes_to_packets "b2p"
+Info: 2026.11.25.02:22:33 Info: p2b: "f2sdram_only_master" instantiated altera_avalon_st_packets_to_bytes "p2b"
+Info: 2026.11.25.02:22:33 Info: transacto: "f2sdram_only_master" instantiated altera_avalon_packets_to_master "transacto"
+Info: 2026.11.25.02:22:33 Info: b2p_adapter: "f2sdram_only_master" instantiated channel_adapter "b2p_adapter"
+Info: 2026.11.25.02:22:33 Info: p2b_adapter: "f2sdram_only_master" instantiated channel_adapter "p2b_adapter"
+Info: 2026.11.25.02:22:46 Info: fpga_interfaces: "hps_0" instantiated altera_interface_generator "fpga_interfaces"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: hps_io: "hps_0" instantiated altera_hps_io "hps_io"
+Info: 2026.11.25.02:22:46 Info: mm_bridge_0_s0_translator: "mm_interconnect_0" instantiated altera_merlin_slave_translator "mm_bridge_0_s0_translator"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: hps_0_h2f_lw_axi_master_agent: "mm_interconnect_0" instantiated altera_merlin_axi_master_ni "hps_0_h2f_lw_axi_master_agent"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: mm_bridge_0_s0_agent: "mm_interconnect_0" instantiated altera_merlin_slave_agent "mm_bridge_0_s0_agent"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: router: "mm_interconnect_0" instantiated altera_merlin_router "router"
+Info: 2026.11.25.02:22:46 Info: router_002: "mm_interconnect_0" instantiated altera_merlin_router "router_002"
+Info: 2026.11.25.02:22:46 Info: mm_bridge_0_s0_burst_adapter: "mm_interconnect_0" instantiated altera_merlin_burst_adapter "mm_bridge_0_s0_burst_adapter"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: cmd_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: 2026.11.25.02:22:46 Info: cmd_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: rsp_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: 2026.11.25.02:22:46 Info: rsp_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: avalon_st_adapter: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter"
+Info: 2026.11.25.02:22:46 Info: mm_bridge_0_m0_translator: "mm_interconnect_1" instantiated altera_merlin_master_translator "mm_bridge_0_m0_translator"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: mm_bridge_0_m0_agent: "mm_interconnect_1" instantiated altera_merlin_master_agent "mm_bridge_0_m0_agent"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: router: "mm_interconnect_1" instantiated altera_merlin_router "router"
+Info: 2026.11.25.02:22:46 Info: router_002: "mm_interconnect_1" instantiated altera_merlin_router "router_002"
+Info: 2026.11.25.02:22:46 Info: mm_bridge_0_m0_limiter: "mm_interconnect_1" instantiated altera_merlin_traffic_limiter "mm_bridge_0_m0_limiter"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: cmd_demux: "mm_interconnect_1" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: 2026.11.25.02:22:46 Info: cmd_mux: "mm_interconnect_1" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: rsp_demux: "mm_interconnect_1" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: 2026.11.25.02:22:46 Info: rsp_mux: "mm_interconnect_1" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: hps_0_f2h_axi_slave_agent: "mm_interconnect_2" instantiated altera_merlin_axi_slave_ni "hps_0_f2h_axi_slave_agent"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: router: "mm_interconnect_2" instantiated altera_merlin_router "router"
+Info: 2026.11.25.02:22:46 Info: router_001: "mm_interconnect_2" instantiated altera_merlin_router "router_001"
+Info: 2026.11.25.02:22:46 Info: cmd_demux: "mm_interconnect_2" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: 2026.11.25.02:22:46 Info: cmd_mux: "mm_interconnect_2" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: rsp_demux: "mm_interconnect_2" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: 2026.11.25.02:22:46 Info: rsp_mux: "mm_interconnect_2" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: hps_0_f2h_axi_slave_wr_cmd_width_adapter: "mm_interconnect_2" instantiated altera_merlin_width_adapter "hps_0_f2h_axi_slave_wr_cmd_width_adapter"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: router: "mm_interconnect_3" instantiated altera_merlin_router "router"
+Info: 2026.11.25.02:22:46 Info: router_001: "mm_interconnect_3" instantiated altera_merlin_router "router_001"
+Info: 2026.11.25.02:22:46 Info: cmd_demux: "mm_interconnect_3" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: 2026.11.25.02:22:46 Info: cmd_mux: "mm_interconnect_3" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: rsp_mux: "mm_interconnect_3" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: avalon_st_adapter: "mm_interconnect_3" instantiated altera_avalon_st_adapter "avalon_st_adapter"
+Info: 2026.11.25.02:22:46 Info: border: "hps_io" instantiated altera_interface_generator "border"
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation/submodules
+Info: 2026.11.25.02:22:46 Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
+Info: 2026.11.25.02:22:46 Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
+Info: 2026.11.25.02:22:46 Info: soc_system: Done "soc_system" with 65 modules, 194 files
+Info: 2026.11.25.02:22:47 Info: qsys-generate succeeded.
+Info: 2026.11.25.02:22:47 Info: Finished: Create simulation model
+2026.11.25.02:22:47 Info: Starting: Create Modelsim Project.
+Info: 2026.11.25.02:22:47 Info: sim-script-gen --spd=/home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/soc_system.spd --output-directory=/home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation
+Info: 2026.11.25.02:22:47 Info: Doing: ip-make-simscript --spd=/home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/soc_system.spd --output-directory=/home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation
+Info: 2026.11.25.02:22:47 Info: Generating the following file(s) for MODELSIM simulator in /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation
+Info: 2026.11.25.02:22:47 Info:     mentor
+Info: 2026.11.25.02:22:47 Info: Generating the following file(s) for VCS simulator in /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation
+Info: 2026.11.25.02:22:47 Info:     synopsys/vcs
+Info: 2026.11.25.02:22:47 Info: Generating the following file(s) for VCSMX simulator in /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation
+Info: 2026.11.25.02:22:47 Info:     synopsys/vcsmx
+Info: 2026.11.25.02:22:47 Info:     synopsys/vcsmx
+Info: 2026.11.25.02:22:47 Info: Generating the following file(s) for NCSIM simulator in /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation
+Info: 2026.11.25.02:22:47 Info:     cadence
+Info: 2026.11.25.02:22:47 Info:     cadence
+Info: 2026.11.25.02:22:47 Info:     cadence
+Info: 2026.11.25.02:22:47 Info:     47 .cds.lib files in cadence/cds_libs
+Info: 2026.11.25.02:22:47 Info: Generating the following file(s) for RIVIERA simulator in /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation
+Info: 2026.11.25.02:22:47 Info:     aldec
+Info: 2026.11.25.02:22:47 Info: For information on how to simulate your IP, see the explanatory comments in the simulator-specific subdirectories under /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/simulation
+Info: 2026.11.25.02:22:47 Info: Finished: Create Modelsim Project.
+Info: 2026.11.25.02:22:47 Info: Starting: Create block symbol file (.bsf)
+Info: 2026.11.25.02:22:47 Info: Loading DE10_Standard_GHRD
+Info: 2026.11.25.02:22:47 Info: Reading input file
+Info: 2026.11.25.02:22:47 Info: Adding ILC [interrupt_latency_counter 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module ILC
+Info: 2026.11.25.02:22:47 Info: Adding button_pio [altera_avalon_pio 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module button_pio
+Info: 2026.11.25.02:22:47 Info: Adding clk_0 [clock_source 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module clk_0
+Info: 2026.11.25.02:22:47 Info: Adding dipsw_pio [altera_avalon_pio 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module dipsw_pio
+Info: 2026.11.25.02:22:47 Info: Adding f2sdram_only_master [altera_jtag_avalon_master 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module f2sdram_only_master
+Info: 2026.11.25.02:22:47 Info: Adding fpga_only_master [altera_jtag_avalon_master 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module fpga_only_master
+Info: 2026.11.25.02:22:47 Info: Adding hps_0 [altera_hps 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module hps_0
+Info: 2026.11.25.02:22:47 Info: Adding hps_only_master [altera_jtag_avalon_master 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module hps_only_master
+Info: 2026.11.25.02:22:47 Info: Adding jtag_uart [altera_avalon_jtag_uart 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module jtag_uart
+Info: 2026.11.25.02:22:47 Info: Adding led_pio [altera_avalon_pio 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module led_pio
+Info: 2026.11.25.02:22:47 Info: Adding mm_bridge_0 [altera_avalon_mm_bridge 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module mm_bridge_0
+Info: 2026.11.25.02:22:47 Info: Adding sysid_qsys [altera_avalon_sysid_qsys 18.0]
+Info: 2026.11.25.02:22:47 Info: Parameterizing module sysid_qsys
+Info: 2026.11.25.02:22:47 Info: Building connections
+Info: 2026.11.25.02:22:47 Info: Parameterizing connections
+Info: 2026.11.25.02:22:47 Info: Validating
+Info: 2026.11.25.02:22:50 Info: Done reading input file
+Info: 2026.11.25.02:22:51 Info: soc_system.button_pio: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+2026.11.25.02:22:51 Info: soc_system.dipsw_pio: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: 2026.11.25.02:22:51 Info: soc_system.jtag_uart: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+Info: 2026.11.25.02:22:51 Info: soc_system.sysid_qsys: System ID is not assigned automatically. Edit the System ID parameter to provide a unique ID
+2026.11.25.02:22:51 Info: soc_system.sysid_qsys: Time stamp will be automatically updated when this component is generated.
+Info: 2026.11.25.02:22:51 Info: qsys-generate succeeded.
+Info: 2026.11.25.02:22:51 Info: Finished: Create block symbol file (.bsf)
+2026.11.25.02:22:51 Info:
+Info: 2026.11.25.02:22:51 Info: Starting: Create HDL design files for synthesis
+Info: 2026.11.25.02:22:51 Info: Loading DE10_Standard_GHRD
+Info: 2026.11.25.02:22:51 Info: Reading input file
+Info: 2026.11.25.02:22:51 Info: Adding ILC [interrupt_latency_counter 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module ILC
+Info: 2026.11.25.02:22:51 Info: Adding button_pio [altera_avalon_pio 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module button_pio
+Info: 2026.11.25.02:22:51 Info: Adding clk_0 [clock_source 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module clk_0
+Info: 2026.11.25.02:22:51 Info: Adding dipsw_pio [altera_avalon_pio 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module dipsw_pio
+Info: 2026.11.25.02:22:51 Info: Adding f2sdram_only_master [altera_jtag_avalon_master 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module f2sdram_only_master
+Info: 2026.11.25.02:22:51 Info: Adding fpga_only_master [altera_jtag_avalon_master 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module fpga_only_master
+2026.11.25.02:22:51 Info: Adding hps_0 [altera_hps 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module hps_0
+Info: 2026.11.25.02:22:51 Info: Adding hps_only_master [altera_jtag_avalon_master 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module hps_only_master
+Info: 2026.11.25.02:22:51 Info: Adding jtag_uart [altera_avalon_jtag_uart 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module jtag_uart
+Info: 2026.11.25.02:22:51 Info: Adding led_pio [altera_avalon_pio 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module led_pio
+Info: 2026.11.25.02:22:51 Info: Adding mm_bridge_0 [altera_avalon_mm_bridge 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module mm_bridge_0
+Info: 2026.11.25.02:22:51 Info: Adding sysid_qsys [altera_avalon_sysid_qsys 18.0]
+Info: 2026.11.25.02:22:51 Info: Parameterizing module sysid_qsys
+Info: 2026.11.25.02:22:51 Info: Building connections
+Info: 2026.11.25.02:22:51 Info: Parameterizing connections
+Info: 2026.11.25.02:22:51 Info: Validating
+Info: 2026.11.25.02:22:53 Info: Done reading input file
+Info: 2026.11.25.02:22:54 Info: soc_system.button_pio: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+2026.11.25.02:22:54 Info: soc_system.dipsw_pio: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+2026.11.25.02:22:54 Info: soc_system.hps_0: HPS Main PLL counter settings: n = 0  m = 73
+2026.11.25.02:22:54 Info: soc_system.hps_0: HPS peripherial PLL counter settings: n = 0  m = 39
+Info: 2026.11.25.02:22:54 Info: soc_system.jtag_uart: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+Info: 2026.11.25.02:22:54 Info: soc_system.sysid_qsys: System ID is not assigned automatically. Edit the System ID parameter to provide a unique ID
+Info: 2026.11.25.02:22:54 Info: soc_system.sysid_qsys: Time stamp will be automatically updated when this component is generated.
+Info: 2026.11.25.02:23:03 Info: soc_system: Generating soc_system "soc_system" for QUARTUS_SYNTH
+Info: 2026.11.25.02:23:04 Info: Interconnect is inserted between master hps_0.h2f_lw_axi_master and slave mm_bridge_0.s0 because the master is of type axi and the slave is of type avalon.
+Info: 2026.11.25.02:23:04 Info: Interconnect is inserted between master hps_only_master.master and slave hps_0.f2h_axi_slave because the master is of type avalon and the slave is of type axi.
+Info: 2026.11.25.02:23:04 Info: Interconnect is inserted between master f2sdram_only_master.master and slave hps_0.f2h_sdram0_data because the master has address signal 32 bit wide, but the slave is 27 bit wide.
+Info: 2026.11.25.02:23:04 Info: Interconnect is inserted between master f2sdram_only_master.master and slave hps_0.f2h_sdram0_data because the master has readdata signal 32 bit wide, but the slave is 256 bit wide.
+2026.11.25.02:23:04 Info: Interconnect is inserted between master f2sdram_only_master.master and slave hps_0.f2h_sdram0_data because the master has writedata signal 32 bit wide, but the slave is 256 bit wide.
+Info: 2026.11.25.02:23:04 Info: Interconnect is inserted between master f2sdram_only_master.master and slave hps_0.f2h_sdram0_data because the master has byteenable signal 4 bit wide, but the slave is 32 bit wide.
+Warning: 2026.11.25.02:23:04 Warning: hps_0.f2h_irq0: Cannot connect clock for irq_mapper_001.sender
+Warning: 2026.11.25.02:23:04 Warning: hps_0.f2h_irq0: Cannot connect reset for irq_mapper_001.sender
+Warning: 2026.11.25.02:23:04 Warning: hps_0.f2h_irq1: Cannot connect clock for irq_mapper_002.sender
+Warning: 2026.11.25.02:23:04 Warning: hps_0.f2h_irq1: Cannot connect reset for irq_mapper_002.sender
+Info: 2026.11.25.02:23:06 Info: ILC: "soc_system" instantiated interrupt_latency_counter "ILC"
+Info: 2026.11.25.02:23:06 Info: button_pio: Starting RTL generation for module 'soc_system_button_pio'
+Info: 2026.11.25.02:23:06 Info: button_pio:   Generation command is [exec /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/bin/perl -I /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/europa -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/perl_lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_button_pio --dir=/tmp/alt0782_2133967070234458147.dir/0059_button_pio_gen/ --quartus_dir=/home/ayush/intelFPGA_lite/18.0/quartus --verilog --config=/tmp/alt0782_2133967070234458147.dir/0059_button_pio_gen/
+Info: 2026.11.25.02:23:06 Info: button_pio: Done RTL generation for module 'soc_system_button_pio'
+Info: 2026.11.25.02:23:06 Info: button_pio: "soc_system" instantiated altera_avalon_pio "button_pio"
+Info: 2026.11.25.02:23:06 Info: dipsw_pio: Starting RTL generation for module 'soc_system_dipsw_pio'
+Info: 2026.11.25.02:23:06 Info: dipsw_pio:   Generation command is [exec /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/bin/perl -I /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/europa -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/perl_lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_dipsw_pio --dir=/tmp/alt0782_2133967070234458147.dir/0060_dipsw_pio_gen/ --quartus_dir=/home/ayush/intelFPGA_lite/18.0/quartus --verilog --config=/tmp/alt0782_2133967070234458147.dir/0060_dipsw_pio_gen/
+Info: 2026.11.25.02:23:06 Info: dipsw_pio: Done RTL generation for module 'soc_system_dipsw_pio'
+Info: 2026.11.25.02:23:06 Info: dipsw_pio: "soc_system" instantiated altera_avalon_pio "dipsw_pio"
+Info: 2026.11.25.02:23:06 Info: f2sdram_only_master: "soc_system" instantiated altera_jtag_avalon_master "f2sdram_only_master"
+Info: 2026.11.25.02:23:06 Info: hps_0: "Running  for module: hps_0"
+Info: 2026.11.25.02:23:06 Info: hps_0: HPS Main PLL counter settings: n = 0  m = 73
+Info: 2026.11.25.02:23:06 Info: hps_0: HPS peripherial PLL counter settings: n = 0  m = 39
+Warning: 2026.11.25.02:23:06 Warning: hps_0: "QSPI clock frequency" (desired_qspi_clk_mhz) requested 400.0 MHz, but only achieved 370.0 MHz
+Warning: 2026.11.25.02:23:06 Warning: hps_0: 1 or more output clock frequencies cannot be achieved precisely, consider revising desired output clock frequencies.
+Info: 2026.11.25.02:23:06 Info: hps_0: "soc_system" instantiated altera_hps "hps_0"
+Info: 2026.11.25.02:23:06 Info: jtag_uart: Starting RTL generation for module 'soc_system_jtag_uart'
+2026.11.25.02:23:06 Info: jtag_uart:   Generation command is [exec /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/bin/perl -I /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/europa -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/perl_lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart -- /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart/generate_rtl.pl --name=soc_system_jtag_uart --dir=/tmp/alt0782_2133967070234458147.dir/0061_jtag_uart_gen/ --quartus_dir=/home/ayush/intelFPGA_lite/18.0/quartus --verilog --config=/tmp/alt0782_2133967070234458147.dir/0061_jtag_uart_gen/
+Info: 2026.11.25.02:23:07 Info: jtag_uart: Done RTL generation for module 'soc_system_jtag_uart'
+Info: 2026.11.25.02:23:07 Info: jtag_uart: "soc_system" instantiated altera_avalon_jtag_uart "jtag_uart"
+Info: 2026.11.25.02:23:07 Info: led_pio: Starting RTL generation for module 'soc_system_led_pio'
+Info: 2026.11.25.02:23:07 Info: led_pio:   Generation command is [exec /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/bin/perl -I /home/ayush/intelFPGA_lite/18.0/quartus/linux64/perl/lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/europa -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin/perl_lib -I /home/ayush/intelFPGA_lite/18.0/quartus/sopc_builder/bin -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /home/ayush/intelFPGA_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_led_pio --dir=/tmp/alt0782_2133967070234458147.dir/0062_led_pio_gen/ --quartus_dir=/home/ayush/intelFPGA_lite/18.0/quartus --verilog --config=/tmp/alt0782_2133967070234458147.dir/0062_led_pio_gen/
+Info: 2026.11.25.02:23:07 Info: led_pio: Done RTL generation for module 'soc_system_led_pio'
+Info: 2026.11.25.02:23:07 Info: led_pio: "soc_system" instantiated altera_avalon_pio "led_pio"
+Info: 2026.11.25.02:23:07 Info: mm_bridge_0: "soc_system" instantiated altera_avalon_mm_bridge "mm_bridge_0"
+Info: 2026.11.25.02:23:07 Info: sysid_qsys: "soc_system" instantiated altera_avalon_sysid_qsys "sysid_qsys"
+Info: 2026.11.25.02:23:07 Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:23:07 Info: mm_interconnect_0: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_0"
+Info: 2026.11.25.02:23:07 Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:23:07 Info: avalon_st_adapter_001: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:23:07 Info: avalon_st_adapter_002: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:23:07 Info: avalon_st_adapter_003: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:23:07 Info: avalon_st_adapter_004: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:23:07 Info: avalon_st_adapter_005: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:23:07 Info: mm_interconnect_1: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_1"
+Info: 2026.11.25.02:23:07 Info: mm_interconnect_2: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_2"
+Info: 2026.11.25.02:23:07 Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: 2026.11.25.02:23:07 Info: mm_interconnect_3: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_3"
+Info: 2026.11.25.02:23:07 Info: irq_mapper: "soc_system" instantiated altera_irq_mapper "irq_mapper"
+Info: 2026.11.25.02:23:07 Info: irq_mapper_001: "soc_system" instantiated altera_irq_mapper "irq_mapper_001"
+Info: 2026.11.25.02:23:07 Info: irq_mapper_002: "soc_system" instantiated altera_irq_mapper "irq_mapper_002"
+Info: 2026.11.25.02:23:07 Info: rst_controller: "soc_system" instantiated altera_reset_controller "rst_controller"
+Info: 2026.11.25.02:23:07 Info: jtag_phy_embedded_in_jtag_master: "f2sdram_only_master" instantiated altera_jtag_dc_streaming "jtag_phy_embedded_in_jtag_master"
+Info: 2026.11.25.02:23:07 Info: timing_adt: "f2sdram_only_master" instantiated timing_adapter "timing_adt"
+Info: 2026.11.25.02:23:07 Info: fifo: "f2sdram_only_master" instantiated altera_avalon_sc_fifo "fifo"
+Info: 2026.11.25.02:23:07 Info: b2p: "f2sdram_only_master" instantiated altera_avalon_st_bytes_to_packets "b2p"
+Info: 2026.11.25.02:23:07 Info: p2b: "f2sdram_only_master" instantiated altera_avalon_st_packets_to_bytes "p2b"
+Info: 2026.11.25.02:23:07 Info: transacto: "f2sdram_only_master" instantiated altera_avalon_packets_to_master "transacto"
+Info: 2026.11.25.02:23:07 Info: b2p_adapter: "f2sdram_only_master" instantiated channel_adapter "b2p_adapter"
+Info: 2026.11.25.02:23:07 Info: p2b_adapter: "f2sdram_only_master" instantiated channel_adapter "p2b_adapter"
+Info: 2026.11.25.02:23:07 Info: fpga_interfaces: "hps_0" instantiated altera_interface_generator "fpga_interfaces"
+Info: 2026.11.25.02:23:07 Info: hps_io: "hps_0" instantiated altera_hps_io "hps_io"
+Info: 2026.11.25.02:23:07 Info: mm_bridge_0_s0_translator: "mm_interconnect_0" instantiated altera_merlin_slave_translator "mm_bridge_0_s0_translator"
+Info: 2026.11.25.02:23:07 Info: hps_0_h2f_lw_axi_master_agent: "mm_interconnect_0" instantiated altera_merlin_axi_master_ni "hps_0_h2f_lw_axi_master_agent"
+Info: 2026.11.25.02:23:07 Info: mm_bridge_0_s0_agent: "mm_interconnect_0" instantiated altera_merlin_slave_agent "mm_bridge_0_s0_agent"
+Info: 2026.11.25.02:23:07 Info: router: "mm_interconnect_0" instantiated altera_merlin_router "router"
+Info: 2026.11.25.02:23:07 Info: router_002: "mm_interconnect_0" instantiated altera_merlin_router "router_002"
+Info: 2026.11.25.02:23:07 Info: mm_bridge_0_s0_burst_adapter: "mm_interconnect_0" instantiated altera_merlin_burst_adapter "mm_bridge_0_s0_burst_adapter"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: cmd_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: 2026.11.25.02:23:07 Info: cmd_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: 2026.11.25.02:23:07 Info: rsp_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: 2026.11.25.02:23:07 Info: rsp_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: avalon_st_adapter: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter"
+Info: 2026.11.25.02:23:07 Info: mm_bridge_0_m0_translator: "mm_interconnect_1" instantiated altera_merlin_master_translator "mm_bridge_0_m0_translator"
+Info: 2026.11.25.02:23:07 Info: mm_bridge_0_m0_agent: "mm_interconnect_1" instantiated altera_merlin_master_agent "mm_bridge_0_m0_agent"
+Info: 2026.11.25.02:23:07 Info: router: "mm_interconnect_1" instantiated altera_merlin_router "router"
+Info: 2026.11.25.02:23:07 Info: router_002: "mm_interconnect_1" instantiated altera_merlin_router "router_002"
+Info: 2026.11.25.02:23:07 Info: mm_bridge_0_m0_limiter: "mm_interconnect_1" instantiated altera_merlin_traffic_limiter "mm_bridge_0_m0_limiter"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: cmd_demux: "mm_interconnect_1" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: 2026.11.25.02:23:07 Info: cmd_mux: "mm_interconnect_1" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: rsp_demux: "mm_interconnect_1" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: 2026.11.25.02:23:07 Info: rsp_mux: "mm_interconnect_1" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: hps_0_f2h_axi_slave_agent: "mm_interconnect_2" instantiated altera_merlin_axi_slave_ni "hps_0_f2h_axi_slave_agent"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: router: "mm_interconnect_2" instantiated altera_merlin_router "router"
+Info: 2026.11.25.02:23:07 Info: router_001: "mm_interconnect_2" instantiated altera_merlin_router "router_001"
+Info: 2026.11.25.02:23:07 Info: cmd_demux: "mm_interconnect_2" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: 2026.11.25.02:23:07 Info: cmd_mux: "mm_interconnect_2" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: rsp_demux: "mm_interconnect_2" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: 2026.11.25.02:23:07 Info: rsp_mux: "mm_interconnect_2" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: hps_0_f2h_axi_slave_wr_cmd_width_adapter: "mm_interconnect_2" instantiated altera_merlin_width_adapter "hps_0_f2h_axi_slave_wr_cmd_width_adapter"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: router: "mm_interconnect_3" instantiated altera_merlin_router "router"
+Info: 2026.11.25.02:23:07 Info: router_001: "mm_interconnect_3" instantiated altera_merlin_router "router_001"
+Info: 2026.11.25.02:23:07 Info: cmd_demux: "mm_interconnect_3" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: 2026.11.25.02:23:07 Info: cmd_mux: "mm_interconnect_3" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: rsp_mux: "mm_interconnect_3" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: 2026.11.25.02:23:07 Info: Reusing file /home/ayush/Documents/CodingProjects/qFPGA/qFPGA/DE10_Standard_GHRD/soc_system/synthesis/submodules
+Info: 2026.11.25.02:23:07 Info: avalon_st_adapter: "mm_interconnect_3" instantiated altera_avalon_st_adapter "avalon_st_adapter"
+Info: 2026.11.25.02:23:16 Info: border: "hps_io" instantiated altera_interface_generator "border"
+Info: 2026.11.25.02:23:16 Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
+Info: 2026.11.25.02:23:16 Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
+Info: 2026.11.25.02:23:16 Info: soc_system: Done "soc_system" with 65 modules, 133 files
+Info: 2026.11.25.02:23:16 Info: qsys-generate succeeded.
+Info: 2026.11.25.02:23:16 Info: Finished: Create HDL design files for synthesis
+Info (11902): Backing up file "ip/altsource_probe/hps_reset.v" to "ip/altsource_probe/hps_reset.BAK.v"
+Info (11837): Started upgrading IP component In-System Sources and Probes with file "ip/altsource_probe/hps_reset.v"
+Info (11131): Completed upgrading IP component Qsys with file "soc_system.qsys"
+Info (11131): Completed upgrading IP component In-System Sources and Probes with file "ip/altsource_probe/hps_reset.v"
+Info (23030): Evaluation of Tcl script /home/ayush/intelFPGA_lite/18.0/quartus/common/tcl/internal/ip_regen/ip_regen.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 19 warnings
+    Info: Peak virtual memory: 1047 megabytes
+    Info: Processing ended: Wed Nov 25 02:23:23 2026
+    Info: Elapsed time: 00:01:22
+    Info: Total CPU time (on all processors): 00:03:06
+
+
