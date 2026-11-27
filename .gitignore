@@ -1,0 +1,8 @@
+# Quartus Compilation & Synthesis Databases
+quartus/db/
+quartus/incremental_db/
+quartus/greybox_tmp/
+quartus/simulation/
+quartus/timing/
+quartus/hc_output/
+quartus/output_files/
