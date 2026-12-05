@@ -162,7 +162,7 @@ module gateEngine #(
         end
     end
 
-    //-------------------Stage 2: Signed Addition-------------------
+//-------------------Stage 2: Signed Addition-------------------
     localparam int SUMWIDTH = PROD_WIDTH + 1; // width of sum
     logic s2_valid;
     logic s2_bypass;
@@ -214,8 +214,9 @@ module gateEngine #(
         end
     end
 
-    //-------------------Stage 3: Accumulate and Round-------------------
-    localparam int ACCWIDTH = SUM_WIDTH + 3; // width of accumulator, the 3 is just to give some headroom for the rounding and saturation logic
+//-------------------Stage 3: Accumulate and Round-------------------
+    localparam int signed ACCWIDTH = SUM_WIDTH + 3; // width of accumulator, the 3 is just to give some headroom for the rounding and saturation logic
+    localparam int signed ROUNDING_BIAS = 1 << (FRAC_BITS - 1); // rounding bias for fixed-point rounding, in our case it is gonna be 32768
     logic s3_valid;
     logic s3_bypass;
     logic [TAG_WIDTH-1:0] s3_tag;
@@ -224,7 +225,46 @@ module gateEngine #(
     logic signed [SUM_WIDTH-1:0] s3_o1_re, s3_o1_im;
 
     always_ff @(posedge clk or negedge rst_n) begin
+        if(!rst_n) begin
+            // Reset registers
+            s3_valid <= 1'b0;
+            s3_bypass <= 1'b0;
+            s3_tag <= '0;
+
+            // reset the outputs to zero
+            s3_o0_re <= '0;
+            s3_o0_im <= '0;
+            s3_o1_re <= '0;
+            s3_o1_im <= '0;
+        end else begin
+            s3_valid <= s2_valid;
+            s3_bypass <= s2_bypass;
+            s3_tag <= s2_tag;
+
+            // Accumulate the pairwise sums from stage 2
+            s3_o0_re <= s2_o0_re_p0 + s2_o0_re_p1;
+            s3_o0_im <= s2_o0_im_p0 + s2_o0_im_p1;
+            s3_o1_re <= s2_o1_re_p0 + s2_o1_re_p1;
+            s3_o1_im <= s2_o1_im_p0 + s2_o1_im_p1;
+            
+            //Round the outputs to the nearest fixed-point representation
+            s3_o0_re <= s3_o0_re + ROUNDING_BIAS;
+            s3_o0_im <= s3_o0_im + ROUNDING_BIAS;
+            s3_o1_re <= s3_o1_re + ROUNDING_BIAS;
+            s3_o1_im <= s3_o1_im + ROUNDING_BIAS;
+        end
     
+
+//-------------------Stage 4:Shifting back to Q2.16-------------------
+    logic s4_valid;
+    logic s4_bypass;
+    logic [TAG_WIDTH-1:0] s4_tag;
+
+    logic signed [DATA_WIDTH-1:0] s4_o0_re, s4_o0_im;
+    logic signed [DATA_WIDTH-1:0] s4_o1_re, s4_o1_im;
+
+
+
     end
 
     
