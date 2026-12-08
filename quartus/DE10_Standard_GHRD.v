@@ -225,6 +225,22 @@ module DE10_Standard_GHRD(
   assign LEDR[9:1] = fpga_led_internal;
   assign stm_hw_events    = {{4{1'b0}}, SW, fpga_led_internal, fpga_debounced_buttons};
   assign fpga_clk_50=CLOCK_50;
+  wire [7:0]  run_ctrl;
+  wire [7:0]  run_status;
+  // Bank A / Bank B wires (runner side)
+  wire        a_rd_en, b_wr_en;
+  wire [11:0] a_rd_addr, b_wr_addr;
+  wire signed [17:0] a_rd_re, a_rd_im, b_wr_re, b_wr_im;
+  wire [31:0] bank_a_re_rd, bank_a_im_rd;
+  assign a_rd_re = bank_a_re_rd[17:0];
+  assign a_rd_im = bank_a_im_rd[17:0];
+  // Interconnect wires between runner and gateEngine
+  wire        ge_in_valid, ge_bypass_in, ge_out_valid, ge_sat;
+  wire [15:0] ge_tag_in, ge_tag_out;
+  wire signed [17:0] ge_a0_re, ge_a0_im, ge_a1_re, ge_a1_im;
+  wire signed [17:0] ge_u00_re, ge_u00_im, ge_u01_re, ge_u01_im;
+  wire signed [17:0] ge_u10_re, ge_u10_im, ge_u11_re, ge_u11_im;
+  wire signed [17:0] ge_o0_re, ge_o0_im, ge_o1_re, ge_o1_im;
 //=======================================================
 //  Structural coding
 //=======================================================
@@ -331,10 +347,149 @@ soc_system u0 (
 		  .hps_0_f2h_debug_reset_req_reset_n     (~hps_debug_reset ),     //      hps_0_f2h_debug_reset_req.reset_n
 		  .hps_0_f2h_stm_hw_events_stm_hwevents  (stm_hw_events ),  //        hps_0_f2h_stm_hw_events.stm_hwevents
 		  .hps_0_f2h_warm_reset_req_reset_n      (~hps_warm_reset ),      //       hps_0_f2h_warm_reset_req.reset_n
-  
+
+		  // ---- Step 3C: runner control / status PIOs (lightweight bridge) ----
+		  .run_ctrl_pio_external_connection_export   ( run_ctrl ),
+		  .run_status_pio_external_connection_export ( run_status ),
+
+		  // ---- Step 3C: bank A (read by runner on port s2) ----
+		  .bank_a_re_s2_address    ( a_rd_addr[10:0] ),
+		  .bank_a_re_s2_chipselect ( 1'b1 ),
+		  .bank_a_re_s2_clken      ( 1'b1 ),
+		  .bank_a_re_s2_write      ( 1'b0 ),
+		  .bank_a_re_s2_readdata   ( bank_a_re_rd ),
+		  .bank_a_re_s2_writedata  ( 32'd0 ),
+		  .bank_a_re_s2_byteenable ( 4'b1111 ),
+		  .bank_a_im_s2_address    ( a_rd_addr[10:0] ),
+		  .bank_a_im_s2_chipselect ( 1'b1 ),
+		  .bank_a_im_s2_clken      ( 1'b1 ),
+		  .bank_a_im_s2_write      ( 1'b0 ),
+		  .bank_a_im_s2_readdata   ( bank_a_im_rd ),
+		  .bank_a_im_s2_writedata  ( 32'd0 ),
+		  .bank_a_im_s2_byteenable ( 4'b1111 ),
+
+		  // ---- Step 3C: bank B (written by runner on port s2) ----
+		  .bank_b_re_s2_address    ( b_wr_addr[10:0] ),
+		  .bank_b_re_s2_chipselect ( 1'b1 ),
+		  .bank_b_re_s2_clken      ( 1'b1 ),
+		  .bank_b_re_s2_write      ( b_wr_en ),
+		  .bank_b_re_s2_readdata   ( ),
+		  .bank_b_re_s2_writedata  ( {{14{b_wr_re[17]}}, b_wr_re} ),
+		  .bank_b_re_s2_byteenable ( 4'b1111 ),
+		  .bank_b_im_s2_address    ( b_wr_addr[10:0] ),
+		  .bank_b_im_s2_chipselect ( 1'b1 ),
+		  .bank_b_im_s2_clken      ( 1'b1 ),
+		  .bank_b_im_s2_write      ( b_wr_en ),
+		  .bank_b_im_s2_readdata   ( ),
+		  .bank_b_im_s2_writedata  ( {{14{b_wr_im[17]}}, b_wr_im} ),
+		  .bank_b_im_s2_byteenable ( 4'b1111 )
     );
 
-	 
+//===================Gate Engine Runner===================
+  // Control from the ARM (run_ctrl_pio):  bit0 = RUN (a 0->1 edge starts a sweep)
+  //                                       bits[4:1] = number of qubits (1..11)
+  // Status to the ARM (run_status_pio):   bit0 = BUSY, bit1 = DONE (sticky), bit2 = SAT seen (sticky)
+  // KEY1 on the board still starts a 4-qubit run, handy for quick checks.
+  reg  ctrl0_d, btn1_d;
+  always @(posedge fpga_clk_50 or negedge hps_fpga_reset_n) begin
+    if (!hps_fpga_reset_n) begin ctrl0_d <= 1'b0; btn1_d <= 1'b0; end
+    else begin ctrl0_d <= run_ctrl[0]; btn1_d <= fpga_debounced_buttons[1]; end
+  end
+  wire host_start = run_ctrl[0] && !ctrl0_d;
+  wire key_start  = fpga_debounced_buttons[1] && !btn1_d;
+  wire runner_start = host_start || key_start;
+  // the runner reads num_qubits only on the cycle start is high, so no latch is needed
+  wire [3:0] runner_nq = (key_start && !host_start) ? 4'd4 : run_ctrl[4:1];
+
+  wire runner_busy, runner_done;
+  reg done_sticky, sat_sticky;
+  always @(posedge fpga_clk_50 or negedge hps_fpga_reset_n) begin
+    if (!hps_fpga_reset_n) begin done_sticky <= 1'b0; sat_sticky <= 1'b0; end
+    else begin
+      if (runner_start)     begin done_sticky <= 1'b0; sat_sticky <= 1'b0; end
+      else if (runner_done) done_sticky <= 1'b1;
+      if (ge_out_valid && ge_sat) sat_sticky <= 1'b1;
+    end
+  end
+  assign run_status = {5'b0, sat_sticky, done_sticky, runner_busy};
+
+  runner #(
+    .DATA_WIDTH(18),
+    .FRAC_BITS(16),
+    .TAG_WIDTH(16),
+    .ADDR_WIDTH(12),
+    .MAX_QUBITS(11),
+    .RAM_LAT(1)
+  ) runner_inst (
+    .clk(fpga_clk_50),
+    .rst_n(hps_fpga_reset_n),
+    .start(runner_start),
+    .num_qubits(runner_nq),
+    .busy(runner_busy),
+    .done(runner_done),
+    .a_rd_en(a_rd_en),
+    .a_rd_addr(a_rd_addr),
+    .a_rd_re(a_rd_re),
+    .a_rd_im(a_rd_im),
+    .b_wr_en(b_wr_en),
+    .b_wr_addr(b_wr_addr),
+    .b_wr_re(b_wr_re),
+    .b_wr_im(b_wr_im),
+    .ge_in_valid(ge_in_valid),
+    .ge_a0_real(ge_a0_re),
+    .ge_a0_imag(ge_a0_im),
+    .ge_a1_real(ge_a1_re),
+    .ge_a1_imag(ge_a1_im),
+    .ge_u00_real(ge_u00_re),
+    .ge_u00_imag(ge_u00_im),
+    .ge_u01_real(ge_u01_re),
+    .ge_u01_imag(ge_u01_im),
+    .ge_u10_real(ge_u10_re),
+    .ge_u10_imag(ge_u10_im),
+    .ge_u11_real(ge_u11_re),
+    .ge_u11_imag(ge_u11_im),
+    .ge_tag_in(ge_tag_in),
+    .ge_bypass_in(ge_bypass_in),
+    .ge_out_valid(ge_out_valid),
+    .ge_o0_real(ge_o0_re),
+    .ge_o0_imag(ge_o0_im),
+    .ge_o1_real(ge_o1_re),
+    .ge_o1_imag(ge_o1_im),
+    .ge_tag_out(ge_tag_out),
+    .ge_sat(ge_sat)
+  );
+
+  gateEngine #(
+    .DATA_WIDTH(18),
+    .FRAC_BITS(16),
+    .TAG_WIDTH(16)
+  ) gate_engine_inst (
+    .clk(fpga_clk_50),
+    .rst_n(hps_fpga_reset_n),
+    .in_valid(ge_in_valid),
+    .a0_real(ge_a0_re),
+    .a0_imag(ge_a0_im),
+    .a1_real(ge_a1_re),
+    .a1_imag(ge_a1_im),
+    .u00_real(ge_u00_re),
+    .u00_imag(ge_u00_im),
+    .u01_real(ge_u01_re),
+    .u01_imag(ge_u01_im),
+    .u10_real(ge_u10_re),
+    .u10_imag(ge_u10_im),
+    .u11_real(ge_u11_re),
+    .u11_imag(ge_u11_im),
+    .tag_in(ge_tag_in),
+    .bypass_in(ge_bypass_in),
+    .out_valid(ge_out_valid),
+    .o0_real(ge_o0_re),
+    .o0_imag(ge_o0_im),
+    .o1_real(ge_o1_re),
+    .o1_imag(ge_o1_im),
+    .tag_out(ge_tag_out),
+    .sat(ge_sat)
+  );
+
 	 // Debounce logic to clean out glitches within 1ms
 debounce debounce_inst (
   .clk                                  (fpga_clk_50),
@@ -402,7 +557,6 @@ else
                 counter<=counter+1'b1;
 end
 
-assign LEDR[0]=led_level;
+// assign LEDR[0]=led_level;
+assign LEDR[0] = led_level ^ done_sticky;
 endmodule
-
-  
