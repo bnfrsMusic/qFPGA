@@ -3,11 +3,11 @@
  <debug showDebugMenu="0" />
  <systemtable filter="All Interfaces">
   <columns>
-   <connections preferredWidth="271" />
+   <connections preferredWidth="287" />
    <irq preferredWidth="63" />
   </columns>
  </systemtable>
  <library
-   expandedCategories="Library/Interface Protocols/PCI Express/QSYS Example Designs,Library/Processors and Peripherals,Library/Interface Protocols,Library/Processors and Peripherals/Peripherals,Library,Project,Library/Interface Protocols/PCI Express" />
- <window width="1364" height="1101" x="139" y="44" />
+   expandedCategories="Library/Basic Functions,Library,Library/Basic Functions/Bridges and Adaptors,Library/Basic Functions/Bridges and Adaptors/Memory Mapped,Project" />
+ <window width="1364" height="1101" x="649" y="39" />
 </preferences>

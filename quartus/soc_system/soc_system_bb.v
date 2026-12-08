@@ -1,5 +1,33 @@
 
 module soc_system (
+	bank_a_im_s2_address,
+	bank_a_im_s2_chipselect,
+	bank_a_im_s2_clken,
+	bank_a_im_s2_write,
+	bank_a_im_s2_readdata,
+	bank_a_im_s2_writedata,
+	bank_a_im_s2_byteenable,
+	bank_a_re_s2_address,
+	bank_a_re_s2_chipselect,
+	bank_a_re_s2_clken,
+	bank_a_re_s2_write,
+	bank_a_re_s2_readdata,
+	bank_a_re_s2_writedata,
+	bank_a_re_s2_byteenable,
+	bank_b_im_s2_address,
+	bank_b_im_s2_chipselect,
+	bank_b_im_s2_clken,
+	bank_b_im_s2_write,
+	bank_b_im_s2_readdata,
+	bank_b_im_s2_writedata,
+	bank_b_im_s2_byteenable,
+	bank_b_re_s2_address,
+	bank_b_re_s2_chipselect,
+	bank_b_re_s2_clken,
+	bank_b_re_s2_write,
+	bank_b_re_s2_readdata,
+	bank_b_re_s2_writedata,
+	bank_b_re_s2_byteenable,
 	button_pio_external_connection_export,
 	clk_clk,
 	dipsw_pio_external_connection_export,
@@ -87,38 +115,36 @@ module soc_system (
 	memory_mem_odt,
 	memory_mem_dm,
 	memory_oct_rzqin,
-	reset_reset_n,
-	bank_a_re_s2_address,
-	bank_a_re_s2_chipselect,
-	bank_a_re_s2_clken,
-	bank_a_re_s2_write,
-	bank_a_re_s2_readdata,
-	bank_a_re_s2_writedata,
-	bank_a_re_s2_byteenable,
-	bank_a_im_s2_address,
-	bank_a_im_s2_chipselect,
-	bank_a_im_s2_clken,
-	bank_a_im_s2_write,
-	bank_a_im_s2_readdata,
-	bank_a_im_s2_writedata,
-	bank_a_im_s2_byteenable,
-	bank_b_re_s2_address,
-	bank_b_re_s2_chipselect,
-	bank_b_re_s2_clken,
-	bank_b_re_s2_write,
-	bank_b_re_s2_readdata,
-	bank_b_re_s2_writedata,
-	bank_b_re_s2_byteenable,
-	bank_b_im_s2_address,
-	bank_b_im_s2_chipselect,
-	bank_b_im_s2_clken,
-	bank_b_im_s2_write,
-	bank_b_im_s2_readdata,
-	bank_b_im_s2_writedata,
-	bank_b_im_s2_byteenable,
-	run_status_pio_external_connection_export,
-	run_ctrl_pio_external_connection_export);	
+	reset_reset_n);	
 
+	input	[10:0]	bank_a_im_s2_address;
+	input		bank_a_im_s2_chipselect;
+	input		bank_a_im_s2_clken;
+	input		bank_a_im_s2_write;
+	output	[31:0]	bank_a_im_s2_readdata;
+	input	[31:0]	bank_a_im_s2_writedata;
+	input	[3:0]	bank_a_im_s2_byteenable;
+	input	[10:0]	bank_a_re_s2_address;
+	input		bank_a_re_s2_chipselect;
+	input		bank_a_re_s2_clken;
+	input		bank_a_re_s2_write;
+	output	[31:0]	bank_a_re_s2_readdata;
+	input	[31:0]	bank_a_re_s2_writedata;
+	input	[3:0]	bank_a_re_s2_byteenable;
+	input	[10:0]	bank_b_im_s2_address;
+	input		bank_b_im_s2_chipselect;
+	input		bank_b_im_s2_clken;
+	input		bank_b_im_s2_write;
+	output	[31:0]	bank_b_im_s2_readdata;
+	input	[31:0]	bank_b_im_s2_writedata;
+	input	[3:0]	bank_b_im_s2_byteenable;
+	input	[10:0]	bank_b_re_s2_address;
+	input		bank_b_re_s2_chipselect;
+	input		bank_b_re_s2_clken;
+	input		bank_b_re_s2_write;
+	output	[31:0]	bank_b_re_s2_readdata;
+	input	[31:0]	bank_b_re_s2_writedata;
+	input	[3:0]	bank_b_re_s2_byteenable;
 	input	[3:0]	button_pio_external_connection_export;
 	input		clk_clk;
 	input	[9:0]	dipsw_pio_external_connection_export;
@@ -207,34 +233,4 @@ module soc_system (
 	output	[3:0]	memory_mem_dm;
 	input		memory_oct_rzqin;
 	input		reset_reset_n;
-	input	[10:0]	bank_a_re_s2_address;
-	input		bank_a_re_s2_chipselect;
-	input		bank_a_re_s2_clken;
-	input		bank_a_re_s2_write;
-	output	[31:0]	bank_a_re_s2_readdata;
-	input	[31:0]	bank_a_re_s2_writedata;
-	input	[3:0]	bank_a_re_s2_byteenable;
-	input	[10:0]	bank_a_im_s2_address;
-	input		bank_a_im_s2_chipselect;
-	input		bank_a_im_s2_clken;
-	input		bank_a_im_s2_write;
-	output	[31:0]	bank_a_im_s2_readdata;
-	input	[31:0]	bank_a_im_s2_writedata;
-	input	[3:0]	bank_a_im_s2_byteenable;
-	input	[10:0]	bank_b_re_s2_address;
-	input		bank_b_re_s2_chipselect;
-	input		bank_b_re_s2_clken;
-	input		bank_b_re_s2_write;
-	output	[31:0]	bank_b_re_s2_readdata;
-	input	[31:0]	bank_b_re_s2_writedata;
-	input	[3:0]	bank_b_re_s2_byteenable;
-	input	[10:0]	bank_b_im_s2_address;
-	input		bank_b_im_s2_chipselect;
-	input		bank_b_im_s2_clken;
-	input		bank_b_im_s2_write;
-	output	[31:0]	bank_b_im_s2_readdata;
-	input	[31:0]	bank_b_im_s2_writedata;
-	input	[3:0]	bank_b_im_s2_byteenable;
-	input	[7:0]	run_status_pio_external_connection_export;
-	output	[7:0]	run_ctrl_pio_external_connection_export;
 endmodule

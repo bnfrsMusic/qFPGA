@@ -1,9 +1,17 @@
 Info: Starting: Create block symbol file (.bsf)
-Info: qsys-generate C:\Users\home\Desktop\CodingProjects\qFPGA\quartus\soc_system.qsys --block-symbol-file --output-directory=C:\Users\home\Desktop\CodingProjects\qFPGA\quartus\soc_system --family="Cyclone V" --part=5CSXFC6D6F31C6
+Info: qsys-generate C:\Users\ayush\Desktop\Code\qFPGA\qFPGA\quartus\soc_system.qsys --block-symbol-file --output-directory=C:\Users\ayush\Desktop\Code\qFPGA\qFPGA\quartus\soc_system --family="Cyclone V" --part=5CSXFC6D6F31C6
 Progress: Loading quartus/soc_system.qsys
 Progress: Reading input file
 Progress: Adding ILC [interrupt_latency_counter 18.0]
 Progress: Parameterizing module ILC
+Progress: Adding bank_a_im [altera_avalon_onchip_memory2 18.0]
+Progress: Parameterizing module bank_a_im
+Progress: Adding bank_a_re [altera_avalon_onchip_memory2 18.0]
+Progress: Parameterizing module bank_a_re
+Progress: Adding bank_b_im [altera_avalon_onchip_memory2 18.0]
+Progress: Parameterizing module bank_b_im
+Progress: Adding bank_b_re [altera_avalon_onchip_memory2 18.0]
+Progress: Parameterizing module bank_b_re
 Progress: Adding button_pio [altera_avalon_pio 18.0]
 Progress: Parameterizing module button_pio
 Progress: Adding clk_0 [clock_source 18.0]
@@ -24,8 +32,10 @@ Progress: Adding led_pio [altera_avalon_pio 18.0]
 Progress: Parameterizing module led_pio
 Progress: Adding mm_bridge_0 [altera_avalon_mm_bridge 18.0]
 Progress: Parameterizing module mm_bridge_0
-Progress: Adding onchip_memory2_0 [altera_avalon_onchip_memory2 18.0]
-Progress: Parameterizing module onchip_memory2_0
+Progress: Adding run_ctrl_pio [altera_avalon_pio 18.0]
+Progress: Parameterizing module run_ctrl_pio
+Progress: Adding run_status_pio [altera_avalon_pio 18.0]
+Progress: Parameterizing module run_status_pio
 Progress: Adding sysid_qsys [altera_avalon_sysid_qsys 18.0]
 Progress: Parameterizing module sysid_qsys
 Progress: Building connections
@@ -40,18 +50,26 @@ Warning: soc_system.hps_0: "Configuration/HPS-to-FPGA user 0 clock frequency" (d
 Warning: soc_system.hps_0: "QSPI clock frequency" (desired_qspi_clk_mhz) requested 400.0 MHz, but only achieved 370.0 MHz
 Warning: soc_system.hps_0: 1 or more output clock frequencies cannot be achieved precisely, consider revising desired output clock frequencies.
 Info: soc_system.jtag_uart: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+Info: soc_system.run_status_pio: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
 Info: soc_system.sysid_qsys: System ID is not assigned automatically. Edit the System ID parameter to provide a unique ID
 Info: soc_system.sysid_qsys: Time stamp will be automatically updated when this component is generated.
-Warning: soc_system.onchip_memory2_0: onchip_memory2_0.s2 must be connected to an Avalon-MM master
 Info: qsys-generate succeeded.
 Info: Finished: Create block symbol file (.bsf)
 Info: 
 Info: Starting: Create HDL design files for synthesis
-Info: qsys-generate C:\Users\home\Desktop\CodingProjects\qFPGA\quartus\soc_system.qsys --synthesis=VERILOG --output-directory=C:\Users\home\Desktop\CodingProjects\qFPGA\quartus\soc_system\synthesis --family="Cyclone V" --part=5CSXFC6D6F31C6
+Info: qsys-generate C:\Users\ayush\Desktop\Code\qFPGA\qFPGA\quartus\soc_system.qsys --synthesis=VERILOG --output-directory=C:\Users\ayush\Desktop\Code\qFPGA\qFPGA\quartus\soc_system\synthesis --family="Cyclone V" --part=5CSXFC6D6F31C6
 Progress: Loading quartus/soc_system.qsys
 Progress: Reading input file
 Progress: Adding ILC [interrupt_latency_counter 18.0]
 Progress: Parameterizing module ILC
+Progress: Adding bank_a_im [altera_avalon_onchip_memory2 18.0]
+Progress: Parameterizing module bank_a_im
+Progress: Adding bank_a_re [altera_avalon_onchip_memory2 18.0]
+Progress: Parameterizing module bank_a_re
+Progress: Adding bank_b_im [altera_avalon_onchip_memory2 18.0]
+Progress: Parameterizing module bank_b_im
+Progress: Adding bank_b_re [altera_avalon_onchip_memory2 18.0]
+Progress: Parameterizing module bank_b_re
 Progress: Adding button_pio [altera_avalon_pio 18.0]
 Progress: Parameterizing module button_pio
 Progress: Adding clk_0 [clock_source 18.0]
@@ -72,8 +90,10 @@ Progress: Adding led_pio [altera_avalon_pio 18.0]
 Progress: Parameterizing module led_pio
 Progress: Adding mm_bridge_0 [altera_avalon_mm_bridge 18.0]
 Progress: Parameterizing module mm_bridge_0
-Progress: Adding onchip_memory2_0 [altera_avalon_onchip_memory2 18.0]
-Progress: Parameterizing module onchip_memory2_0
+Progress: Adding run_ctrl_pio [altera_avalon_pio 18.0]
+Progress: Parameterizing module run_ctrl_pio
+Progress: Adding run_status_pio [altera_avalon_pio 18.0]
+Progress: Parameterizing module run_status_pio
 Progress: Adding sysid_qsys [altera_avalon_sysid_qsys 18.0]
 Progress: Parameterizing module sysid_qsys
 Progress: Building connections
@@ -88,11 +108,10 @@ Warning: soc_system.hps_0: "Configuration/HPS-to-FPGA user 0 clock frequency" (d
 Warning: soc_system.hps_0: "QSPI clock frequency" (desired_qspi_clk_mhz) requested 400.0 MHz, but only achieved 370.0 MHz
 Warning: soc_system.hps_0: 1 or more output clock frequencies cannot be achieved precisely, consider revising desired output clock frequencies.
 Info: soc_system.jtag_uart: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+Info: soc_system.run_status_pio: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
 Info: soc_system.sysid_qsys: System ID is not assigned automatically. Edit the System ID parameter to provide a unique ID
 Info: soc_system.sysid_qsys: Time stamp will be automatically updated when this component is generated.
-Warning: soc_system.onchip_memory2_0: onchip_memory2_0.s2 must be connected to an Avalon-MM master
 Info: soc_system: Generating soc_system "soc_system" for QUARTUS_SYNTH
-Info: Interconnect is inserted between master hps_0.h2f_axi_master and slave onchip_memory2_0.s1 because the master is of type axi and the slave is of type avalon.
 Info: Interconnect is inserted between master hps_0.h2f_lw_axi_master and slave mm_bridge_0.s0 because the master is of type axi and the slave is of type avalon.
 Info: Interconnect is inserted between master hps_only_master.master and slave hps_0.f2h_axi_slave because the master is of type avalon and the slave is of type axi.
 Info: Interconnect is inserted between master f2sdram_only_master.master and slave hps_0.f2h_sdram0_data because the master has address signal 32 bit wide, but the slave is 27 bit wide.
@@ -104,12 +123,28 @@ Warning: hps_0.f2h_irq0: Cannot connect reset for irq_mapper_001.sender
 Warning: hps_0.f2h_irq1: Cannot connect clock for irq_mapper_002.sender
 Warning: hps_0.f2h_irq1: Cannot connect reset for irq_mapper_002.sender
 Info: ILC: "soc_system" instantiated interrupt_latency_counter "ILC"
+Info: bank_a_im: Starting RTL generation for module 'soc_system_bank_a_im'
+Info: bank_a_im:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=soc_system_bank_a_im --dir=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0003_bank_a_im_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0003_bank_a_im_gen//soc_system_bank_a_im_component_configuration.pl  --do_build_sim=0  ]
+Info: bank_a_im: Done RTL generation for module 'soc_system_bank_a_im'
+Info: bank_a_im: "soc_system" instantiated altera_avalon_onchip_memory2 "bank_a_im"
+Info: bank_a_re: Starting RTL generation for module 'soc_system_bank_a_re'
+Info: bank_a_re:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=soc_system_bank_a_re --dir=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0004_bank_a_re_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0004_bank_a_re_gen//soc_system_bank_a_re_component_configuration.pl  --do_build_sim=0  ]
+Info: bank_a_re: Done RTL generation for module 'soc_system_bank_a_re'
+Info: bank_a_re: "soc_system" instantiated altera_avalon_onchip_memory2 "bank_a_re"
+Info: bank_b_im: Starting RTL generation for module 'soc_system_bank_b_im'
+Info: bank_b_im:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=soc_system_bank_b_im --dir=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0005_bank_b_im_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0005_bank_b_im_gen//soc_system_bank_b_im_component_configuration.pl  --do_build_sim=0  ]
+Info: bank_b_im: Done RTL generation for module 'soc_system_bank_b_im'
+Info: bank_b_im: "soc_system" instantiated altera_avalon_onchip_memory2 "bank_b_im"
+Info: bank_b_re: Starting RTL generation for module 'soc_system_bank_b_re'
+Info: bank_b_re:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=soc_system_bank_b_re --dir=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0006_bank_b_re_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0006_bank_b_re_gen//soc_system_bank_b_re_component_configuration.pl  --do_build_sim=0  ]
+Info: bank_b_re: Done RTL generation for module 'soc_system_bank_b_re'
+Info: bank_b_re: "soc_system" instantiated altera_avalon_onchip_memory2 "bank_b_re"
 Info: button_pio: Starting RTL generation for module 'soc_system_button_pio'
-Info: button_pio:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_button_pio --dir=C:/Users/home/AppData/Local/Temp/alt0784_864355539635258625.dir/0003_button_pio_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/home/AppData/Local/Temp/alt0784_864355539635258625.dir/0003_button_pio_gen//soc_system_button_pio_component_configuration.pl  --do_build_sim=0  ]
+Info: button_pio:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_button_pio --dir=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0007_button_pio_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0007_button_pio_gen//soc_system_button_pio_component_configuration.pl  --do_build_sim=0  ]
 Info: button_pio: Done RTL generation for module 'soc_system_button_pio'
 Info: button_pio: "soc_system" instantiated altera_avalon_pio "button_pio"
 Info: dipsw_pio: Starting RTL generation for module 'soc_system_dipsw_pio'
-Info: dipsw_pio:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_dipsw_pio --dir=C:/Users/home/AppData/Local/Temp/alt0784_864355539635258625.dir/0004_dipsw_pio_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/home/AppData/Local/Temp/alt0784_864355539635258625.dir/0004_dipsw_pio_gen//soc_system_dipsw_pio_component_configuration.pl  --do_build_sim=0  ]
+Info: dipsw_pio:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_dipsw_pio --dir=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0008_dipsw_pio_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0008_dipsw_pio_gen//soc_system_dipsw_pio_component_configuration.pl  --do_build_sim=0  ]
 Info: dipsw_pio: Done RTL generation for module 'soc_system_dipsw_pio'
 Info: dipsw_pio: "soc_system" instantiated altera_avalon_pio "dipsw_pio"
 Info: f2sdram_only_master: "soc_system" instantiated altera_jtag_avalon_master "f2sdram_only_master"
@@ -121,20 +156,27 @@ Warning: hps_0: "QSPI clock frequency" (desired_qspi_clk_mhz) requested 400.0 MH
 Warning: hps_0: 1 or more output clock frequencies cannot be achieved precisely, consider revising desired output clock frequencies.
 Info: hps_0: "soc_system" instantiated altera_hps "hps_0"
 Info: jtag_uart: Starting RTL generation for module 'soc_system_jtag_uart'
-Info: jtag_uart:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart/generate_rtl.pl --name=soc_system_jtag_uart --dir=C:/Users/home/AppData/Local/Temp/alt0784_864355539635258625.dir/0005_jtag_uart_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/home/AppData/Local/Temp/alt0784_864355539635258625.dir/0005_jtag_uart_gen//soc_system_jtag_uart_component_configuration.pl  --do_build_sim=0  ]
+Info: jtag_uart:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart/generate_rtl.pl --name=soc_system_jtag_uart --dir=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0009_jtag_uart_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0009_jtag_uart_gen//soc_system_jtag_uart_component_configuration.pl  --do_build_sim=0  ]
 Info: jtag_uart: Done RTL generation for module 'soc_system_jtag_uart'
 Info: jtag_uart: "soc_system" instantiated altera_avalon_jtag_uart "jtag_uart"
 Info: led_pio: Starting RTL generation for module 'soc_system_led_pio'
-Info: led_pio:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_led_pio --dir=C:/Users/home/AppData/Local/Temp/alt0784_864355539635258625.dir/0006_led_pio_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/home/AppData/Local/Temp/alt0784_864355539635258625.dir/0006_led_pio_gen//soc_system_led_pio_component_configuration.pl  --do_build_sim=0  ]
+Info: led_pio:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_led_pio --dir=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0010_led_pio_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0010_led_pio_gen//soc_system_led_pio_component_configuration.pl  --do_build_sim=0  ]
 Info: led_pio: Done RTL generation for module 'soc_system_led_pio'
 Info: led_pio: "soc_system" instantiated altera_avalon_pio "led_pio"
 Info: mm_bridge_0: "soc_system" instantiated altera_avalon_mm_bridge "mm_bridge_0"
-Info: onchip_memory2_0: Starting RTL generation for module 'soc_system_onchip_memory2_0'
-Info: onchip_memory2_0:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=soc_system_onchip_memory2_0 --dir=C:/Users/home/AppData/Local/Temp/alt0784_864355539635258625.dir/0008_onchip_memory2_0_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/home/AppData/Local/Temp/alt0784_864355539635258625.dir/0008_onchip_memory2_0_gen//soc_system_onchip_memory2_0_component_configuration.pl  --do_build_sim=0  ]
-Info: onchip_memory2_0: Done RTL generation for module 'soc_system_onchip_memory2_0'
-Info: onchip_memory2_0: "soc_system" instantiated altera_avalon_onchip_memory2 "onchip_memory2_0"
+Info: run_ctrl_pio: Starting RTL generation for module 'soc_system_run_ctrl_pio'
+Info: run_ctrl_pio:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_run_ctrl_pio --dir=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0012_run_ctrl_pio_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0012_run_ctrl_pio_gen//soc_system_run_ctrl_pio_component_configuration.pl  --do_build_sim=0  ]
+Info: run_ctrl_pio: Done RTL generation for module 'soc_system_run_ctrl_pio'
+Info: run_ctrl_pio: "soc_system" instantiated altera_avalon_pio "run_ctrl_pio"
+Info: run_status_pio: Starting RTL generation for module 'soc_system_run_status_pio'
+Info: run_status_pio:   Generation command is [exec C:/intelfpga_lite/18.0/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.0/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.0/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.0/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=soc_system_run_status_pio --dir=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0013_run_status_pio_gen/ --quartus_dir=C:/intelfpga_lite/18.0/quartus --verilog --config=C:/Users/ayush/AppData/Local/Temp/alt0794_4540772009279447442.dir/0013_run_status_pio_gen//soc_system_run_status_pio_component_configuration.pl  --do_build_sim=0  ]
+Info: run_status_pio: Done RTL generation for module 'soc_system_run_status_pio'
+Info: run_status_pio: "soc_system" instantiated altera_avalon_pio "run_status_pio"
 Info: sysid_qsys: "soc_system" instantiated altera_avalon_sysid_qsys "sysid_qsys"
 Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_001: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_002: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_003: Inserting error_adapter: error_adapter_0
 Info: mm_interconnect_0: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_0"
 Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
 Info: mm_interconnect_1: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_1"
@@ -144,6 +186,8 @@ Info: avalon_st_adapter_002: Inserting error_adapter: error_adapter_0
 Info: avalon_st_adapter_003: Inserting error_adapter: error_adapter_0
 Info: avalon_st_adapter_004: Inserting error_adapter: error_adapter_0
 Info: avalon_st_adapter_005: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_006: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_007: Inserting error_adapter: error_adapter_0
 Info: mm_interconnect_2: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_2"
 Info: mm_interconnect_3: "soc_system" instantiated altera_mm_interconnect "mm_interconnect_3"
 Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
@@ -162,68 +206,76 @@ Info: b2p_adapter: "f2sdram_only_master" instantiated channel_adapter "b2p_adapt
 Info: p2b_adapter: "f2sdram_only_master" instantiated channel_adapter "p2b_adapter"
 Info: fpga_interfaces: "hps_0" instantiated altera_interface_generator "fpga_interfaces"
 Info: hps_io: "hps_0" instantiated altera_hps_io "hps_io"
-Info: onchip_memory2_0_s1_translator: "mm_interconnect_0" instantiated altera_merlin_slave_translator "onchip_memory2_0_s1_translator"
+Info: bank_a_re_s1_translator: "mm_interconnect_0" instantiated altera_merlin_slave_translator "bank_a_re_s1_translator"
 Info: hps_0_h2f_axi_master_agent: "mm_interconnect_0" instantiated altera_merlin_axi_master_ni "hps_0_h2f_axi_master_agent"
-Info: onchip_memory2_0_s1_agent: "mm_interconnect_0" instantiated altera_merlin_slave_agent "onchip_memory2_0_s1_agent"
+Info: bank_a_re_s1_agent: "mm_interconnect_0" instantiated altera_merlin_slave_agent "bank_a_re_s1_agent"
 Info: router: "mm_interconnect_0" instantiated altera_merlin_router "router"
 Info: router_002: "mm_interconnect_0" instantiated altera_merlin_router "router_002"
-Info: onchip_memory2_0_s1_burst_adapter: "mm_interconnect_0" instantiated altera_merlin_burst_adapter "onchip_memory2_0_s1_burst_adapter"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_address_alignment.sv
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_avalon_st_pipeline_stage.sv
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_avalon_st_pipeline_base.v
+Info: hps_0_h2f_axi_master_wr_limiter: "mm_interconnect_0" instantiated altera_merlin_traffic_limiter "hps_0_h2f_axi_master_wr_limiter"
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_avalon_sc_fifo.v
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_avalon_st_pipeline_base.v
+Info: bank_a_re_s1_burst_adapter: "mm_interconnect_0" instantiated altera_merlin_burst_adapter "bank_a_re_s1_burst_adapter"
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_address_alignment.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_avalon_st_pipeline_stage.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_avalon_st_pipeline_base.v
 Info: cmd_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux"
 Info: cmd_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux"
 Info: rsp_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux"
 Info: rsp_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
-Info: onchip_memory2_0_s1_rsp_width_adapter: "mm_interconnect_0" instantiated altera_merlin_width_adapter "onchip_memory2_0_s1_rsp_width_adapter"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_address_alignment.sv
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_burst_uncompressor.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: bank_a_re_s1_rsp_width_adapter: "mm_interconnect_0" instantiated altera_merlin_width_adapter "bank_a_re_s1_rsp_width_adapter"
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_address_alignment.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_burst_uncompressor.sv
 Info: avalon_st_adapter: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter"
 Info: router: "mm_interconnect_1" instantiated altera_merlin_router "router"
 Info: router_002: "mm_interconnect_1" instantiated altera_merlin_router "router_002"
 Info: cmd_demux: "mm_interconnect_1" instantiated altera_merlin_demultiplexer "cmd_demux"
 Info: cmd_mux: "mm_interconnect_1" instantiated altera_merlin_multiplexer "cmd_mux"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: rsp_demux: "mm_interconnect_1" instantiated altera_merlin_demultiplexer "rsp_demux"
 Info: rsp_mux: "mm_interconnect_1" instantiated altera_merlin_multiplexer "rsp_mux"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: mm_bridge_0_m0_translator: "mm_interconnect_2" instantiated altera_merlin_master_translator "mm_bridge_0_m0_translator"
 Info: mm_bridge_0_m0_agent: "mm_interconnect_2" instantiated altera_merlin_master_agent "mm_bridge_0_m0_agent"
 Info: router: "mm_interconnect_2" instantiated altera_merlin_router "router"
+Info: router_001: "mm_interconnect_2" instantiated altera_merlin_router "router_001"
 Info: router_002: "mm_interconnect_2" instantiated altera_merlin_router "router_002"
-Info: mm_bridge_0_m0_limiter: "mm_interconnect_2" instantiated altera_merlin_traffic_limiter "mm_bridge_0_m0_limiter"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_avalon_sc_fifo.v
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_avalon_st_pipeline_base.v
+Info: router_008: "mm_interconnect_2" instantiated altera_merlin_router "router_008"
 Info: cmd_demux: "mm_interconnect_2" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: cmd_demux_001: "mm_interconnect_2" instantiated altera_merlin_demultiplexer "cmd_demux_001"
 Info: cmd_mux: "mm_interconnect_2" instantiated altera_merlin_multiplexer "cmd_mux"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: cmd_mux_006: "mm_interconnect_2" instantiated altera_merlin_multiplexer "cmd_mux_006"
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: rsp_demux: "mm_interconnect_2" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: rsp_demux_006: "mm_interconnect_2" instantiated altera_merlin_demultiplexer "rsp_demux_006"
 Info: rsp_mux: "mm_interconnect_2" instantiated altera_merlin_multiplexer "rsp_mux"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: rsp_mux_001: "mm_interconnect_2" instantiated altera_merlin_multiplexer "rsp_mux_001"
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: hps_0_f2h_axi_slave_agent: "mm_interconnect_3" instantiated altera_merlin_axi_slave_ni "hps_0_f2h_axi_slave_agent"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_burst_uncompressor.sv
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_avalon_sc_fifo.v
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_address_alignment.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_burst_uncompressor.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_avalon_sc_fifo.v
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_address_alignment.sv
 Info: router: "mm_interconnect_3" instantiated altera_merlin_router "router"
 Info: router_001: "mm_interconnect_3" instantiated altera_merlin_router "router_001"
 Info: cmd_demux: "mm_interconnect_3" instantiated altera_merlin_demultiplexer "cmd_demux"
 Info: cmd_mux: "mm_interconnect_3" instantiated altera_merlin_multiplexer "cmd_mux"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: rsp_demux: "mm_interconnect_3" instantiated altera_merlin_demultiplexer "rsp_demux"
 Info: rsp_mux: "mm_interconnect_3" instantiated altera_merlin_multiplexer "rsp_mux"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: router: "mm_interconnect_4" instantiated altera_merlin_router "router"
 Info: router_001: "mm_interconnect_4" instantiated altera_merlin_router "router_001"
 Info: cmd_demux: "mm_interconnect_4" instantiated altera_merlin_demultiplexer "cmd_demux"
 Info: cmd_mux: "mm_interconnect_4" instantiated altera_merlin_multiplexer "cmd_mux"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: rsp_mux: "mm_interconnect_4" instantiated altera_merlin_multiplexer "rsp_mux"
-Info: Reusing file C:/Users/home/Desktop/CodingProjects/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: Reusing file C:/Users/ayush/Desktop/Code/qFPGA/qFPGA/quartus/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: avalon_st_adapter: "mm_interconnect_4" instantiated altera_avalon_st_adapter "avalon_st_adapter"
 Info: border: "hps_io" instantiated altera_interface_generator "border"
 Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
 Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
-Info: soc_system: Done "soc_system" with 73 modules, 142 files
+Info: soc_system: Done "soc_system" with 84 modules, 156 files
 Info: qsys-generate succeeded.
 Info: Finished: Create HDL design files for synthesis
