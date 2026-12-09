@@ -6,12 +6,11 @@ preplace inst soc_system.fpga_only_master.p2b_adapter -pg 1
 preplace inst soc_system.fpga_only_master.b2p_adapter -pg 1
 preplace inst soc_system.hps_only_master.b2p -pg 1
 preplace inst soc_system.fpga_only_master.clk_rst -pg 1
-preplace inst soc_system.ILC -pg 1 -lvl 2 -y 290
+preplace inst soc_system.ILC -pg 1 -lvl 2 -y 330
 preplace inst soc_system.hps_only_master.b2p_adapter -pg 1
 preplace inst soc_system.hps_0.axi_sdram -pg 1
 preplace inst soc_system -pg 1 -lvl 1 -y 40 -regy -20
 preplace inst soc_system.fpga_only_master.timing_adt -pg 1
-preplace inst soc_system.run_ctrl_pio -pg 1 -lvl 3 -y 450
 preplace inst soc_system.hps_0.timer0 -pg 1
 preplace inst soc_system.f2sdram_only_master.jtag_phy_embedded_in_jtag_master -pg 1
 preplace inst soc_system.hps_0.timer1 -pg 1
@@ -26,8 +25,8 @@ preplace inst soc_system.hps_0.timer3 -pg 1
 preplace inst soc_system.hps_0.wd_timer1 -pg 1
 preplace inst soc_system.hps_0.i2c2 -pg 1
 preplace inst soc_system.fpga_only_master -pg 1 -lvl 2 -y 500
-preplace inst soc_system.hps_0.gpio0 -pg 1
 preplace inst soc_system.hps_0.i2c3 -pg 1
+preplace inst soc_system.hps_0.gpio0 -pg 1
 preplace inst soc_system.hps_0.clkmgr -pg 1
 preplace inst soc_system.hps_0.gpio1 -pg 1
 preplace inst soc_system.hps_0.arm_a9_0 -pg 1
@@ -38,7 +37,6 @@ preplace inst soc_system.hps_0.arm_a9_1 -pg 1
 preplace inst soc_system.hps_0.uart0 -pg 1
 preplace inst soc_system.bank_b_re -pg 1 -lvl 4 -y 690
 preplace inst soc_system.hps_0.uart1 -pg 1
-preplace inst soc_system.run_status_pio -pg 1 -lvl 3 -y 550
 preplace inst soc_system.hps_only_master.p2b_adapter -pg 1
 preplace inst soc_system.hps_only_master -pg 1 -lvl 2 -y 690
 preplace inst soc_system.hps_0.spim0 -pg 1
@@ -71,15 +69,16 @@ preplace inst soc_system.hps_0.hps_io -pg 1
 preplace inst soc_system.fpga_only_master.p2b -pg 1
 preplace inst soc_system.f2sdram_only_master.p2b -pg 1
 preplace inst soc_system.f2sdram_only_master.clk_rst -pg 1
+preplace inst soc_system.csr_bridge -pg 1 -lvl 4 -y 830
 preplace inst soc_system.hps_0.nand0 -pg 1
 preplace inst soc_system.f2sdram_only_master.p2b_adapter -pg 1
 preplace inst soc_system.fpga_only_master.clk_src -pg 1
-preplace inst soc_system.f2sdram_only_master -pg 1 -lvl 2 -y 790
+preplace inst soc_system.f2sdram_only_master -pg 1 -lvl 2 -y 850
 preplace inst soc_system.hps_only_master.timing_adt -pg 1
 preplace inst soc_system.hps_0.gmac0 -pg 1
 preplace inst soc_system.fpga_only_master.fifo -pg 1
 preplace inst soc_system.hps_0.gmac1 -pg 1
-preplace inst soc_system.hps_0 -pg 1 -lvl 3 -y 900
+preplace inst soc_system.hps_0 -pg 1 -lvl 3 -y 960
 preplace inst soc_system.hps_0.hps_io.border -pg 1
 preplace inst soc_system.f2sdram_only_master.timing_adt -pg 1
 preplace inst soc_system.hps_0.eosc1 -pg 1
@@ -99,31 +98,29 @@ preplace inst soc_system.f2sdram_only_master.b2p -pg 1
 preplace inst soc_system.hps_0.dma -pg 1
 preplace inst soc_system.fpga_only_master.b2p -pg 1
 preplace inst soc_system.hps_0.bridges -pg 1
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.clk,(SLAVE)clk_0.clk_in) 1 0 1 NJ
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)hps_0.memory,(SLAVE)soc_system.memory) 1 0 3 NJ 1090 NJ 1090 NJ
+preplace netloc INTERCONNECT<net_container>soc_system</net_container>(MASTER)ILC.irq,(SLAVE)jtag_uart.irq,(MASTER)hps_0.f2h_irq0,(SLAVE)dipsw_pio.irq,(SLAVE)button_pio.irq) 1 2 2 810 900 1200
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.reset,(SLAVE)clk_0.clk_in_reset) 1 0 1 NJ
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.hps_0_f2h_stm_hw_events,(SLAVE)hps_0.f2h_stm_hw_events) 1 0 3 NJ 1190 NJ 1190 NJ
 preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.bank_b_re_s2,(SLAVE)bank_b_re.s2) 1 0 4 NJ 460 NJ 460 NJ 760 NJ
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)clk_0.clk_in_reset,(SLAVE)soc_system.reset) 1 0 1 NJ
-preplace netloc INTERCONNECT<net_container>soc_system</net_container>(SLAVE)jtag_uart.irq,(SLAVE)button_pio.irq,(MASTER)hps_0.f2h_irq0,(MASTER)ILC.irq,(SLAVE)dipsw_pio.irq) 1 2 2 770 860 1220
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)hps_0.f2h_cold_reset_req,(SLAVE)soc_system.hps_0_f2h_cold_reset_req) 1 0 3 NJ 1200 NJ 1200 NJ
-preplace netloc INTERCONNECT<net_container>soc_system</net_container>(SLAVE)ILC.avalon_slave,(SLAVE)jtag_uart.avalon_jtag_slave,(SLAVE)led_pio.s1,(SLAVE)sysid_qsys.control_slave,(SLAVE)button_pio.s1,(SLAVE)run_status_pio.s1,(MASTER)fpga_only_master.master,(SLAVE)run_ctrl_pio.s1,(MASTER)mm_bridge_0.m0,(SLAVE)dipsw_pio.s1) 1 1 2 450 140 730
-preplace netloc POINT_TO_POINT<net_container>soc_system</net_container>(SLAVE)mm_bridge_0.s0,(MASTER)hps_0.h2f_lw_axi_master) 1 1 3 450 1180 NJ 1180 1220
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.run_status_pio_external_connection,(SLAVE)run_status_pio.external_connection) 1 0 3 NJ 400 NJ 400 NJ
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)hps_0.f2h_debug_reset_req,(SLAVE)soc_system.hps_0_f2h_debug_reset_req) 1 0 3 NJ 1220 NJ 1220 NJ
+preplace netloc INTERCONNECT<net_container>soc_system</net_container>(MASTER)mm_bridge_0.m0,(SLAVE)sysid_qsys.control_slave,(SLAVE)ILC.avalon_slave,(MASTER)fpga_only_master.master,(SLAVE)dipsw_pio.s1,(SLAVE)led_pio.s1,(SLAVE)button_pio.s1,(SLAVE)jtag_uart.avalon_jtag_slave) 1 1 2 450 300 850
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.hps_0_f2h_cold_reset_req,(SLAVE)hps_0.f2h_cold_reset_req) 1 0 3 NJ 1010 NJ 1010 NJ
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)clk_0.clk_in,(SLAVE)soc_system.clk) 1 0 1 NJ
+preplace netloc POINT_TO_POINT<net_container>soc_system</net_container>(MASTER)f2sdram_only_master.master,(SLAVE)hps_0.f2h_sdram0_data) 1 2 1 690
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)hps_0.f2h_debug_reset_req,(SLAVE)soc_system.hps_0_f2h_debug_reset_req) 1 0 3 NJ 1170 NJ 1170 NJ
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)bank_a_re.s2,(SLAVE)soc_system.bank_a_re_s2) 1 0 4 NJ 260 NJ 260 NJ 290 NJ
 preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.bank_a_im_s2,(SLAVE)bank_a_im.s2) 1 0 4 NJ 40 NJ 40 NJ 40 NJ
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.memory,(SLAVE)hps_0.memory) 1 0 3 NJ 1250 NJ 1250 NJ
 preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.led_pio_external_connection,(SLAVE)led_pio.external_connection) 1 0 2 NJ 180 NJ
+preplace netloc FAN_OUT<net_container>soc_system</net_container>(SLAVE)sysid_qsys.clk,(SLAVE)led_pio.clk,(SLAVE)fpga_only_master.clk,(SLAVE)hps_0.h2f_axi_clock,(SLAVE)hps_0.h2f_lw_axi_clock,(SLAVE)hps_0.f2h_axi_clock,(SLAVE)csr_bridge.clk,(SLAVE)jtag_uart.clk,(SLAVE)mm_bridge_0.clk,(SLAVE)bank_a_im.clk1,(SLAVE)dipsw_pio.clk,(SLAVE)hps_0.f2h_sdram0_clock,(SLAVE)bank_b_im.clk1,(SLAVE)bank_a_re.clk1,(SLAVE)button_pio.clk,(SLAVE)bank_b_re.clk1,(SLAVE)hps_only_master.clk,(SLAVE)ILC.clk,(SLAVE)f2sdram_only_master.clk,(MASTER)clk_0.clk) 1 1 3 410 770 770 920 1220
 preplace netloc POINT_TO_POINT<net_container>soc_system</net_container>(MASTER)hps_only_master.master,(SLAVE)hps_0.f2h_axi_slave) 1 2 1 710
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.bank_a_re_s2,(SLAVE)bank_a_re.s2) 1 0 4 NJ 100 NJ 100 NJ 100 NJ
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.dipsw_pio_external_connection,(SLAVE)dipsw_pio.external_connection) 1 0 3 NJ 260 NJ 260 NJ
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.hps_0_f2h_warm_reset_req,(SLAVE)hps_0.f2h_warm_reset_req) 1 0 3 NJ 1050 NJ 1050 NJ
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)run_ctrl_pio.external_connection,(SLAVE)soc_system.run_ctrl_pio_external_connection) 1 0 3 NJ 380 NJ 380 NJ
-preplace netloc EXPORT<net_container>soc_system</net_container>(MASTER)hps_0.h2f_reset,(MASTER)soc_system.hps_0_h2f_reset) 1 3 2 NJ 1050 NJ
-preplace netloc FAN_OUT<net_container>soc_system</net_container>(SLAVE)hps_0.h2f_lw_axi_clock,(MASTER)clk_0.clk,(SLAVE)ILC.clk,(SLAVE)run_ctrl_pio.clk,(SLAVE)bank_b_im.clk1,(SLAVE)run_status_pio.clk,(SLAVE)hps_only_master.clk,(SLAVE)jtag_uart.clk,(SLAVE)fpga_only_master.clk,(SLAVE)mm_bridge_0.clk,(SLAVE)hps_0.f2h_axi_clock,(SLAVE)bank_a_im.clk1,(SLAVE)bank_b_re.clk1,(SLAVE)dipsw_pio.clk,(SLAVE)sysid_qsys.clk,(SLAVE)hps_0.f2h_sdram0_clock,(SLAVE)f2sdram_only_master.clk,(SLAVE)bank_a_re.clk1,(SLAVE)hps_0.h2f_axi_clock,(SLAVE)button_pio.clk,(SLAVE)led_pio.clk) 1 1 3 410 420 790 60 1240
-preplace netloc FAN_OUT<net_container>soc_system</net_container>(SLAVE)bank_a_re.s1,(SLAVE)bank_b_re.s1,(SLAVE)bank_a_im.s1,(MASTER)hps_0.h2f_axi_master,(SLAVE)bank_b_im.s1) 1 3 1 1260
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)hps_0.f2h_warm_reset_req,(SLAVE)soc_system.hps_0_f2h_warm_reset_req) 1 0 3 NJ 1210 NJ 1210 NJ
+preplace netloc FAN_OUT<net_container>soc_system</net_container>(SLAVE)fpga_only_master.clk_reset,(SLAVE)dipsw_pio.reset,(SLAVE)ILC.reset_n,(SLAVE)bank_b_im.reset1,(SLAVE)bank_b_re.reset1,(SLAVE)button_pio.reset,(SLAVE)f2sdram_only_master.clk_reset,(SLAVE)hps_only_master.clk_reset,(SLAVE)jtag_uart.reset,(MASTER)clk_0.clk_reset,(SLAVE)bank_a_im.reset1,(SLAVE)sysid_qsys.reset,(SLAVE)bank_a_re.reset1,(SLAVE)mm_bridge_0.reset,(SLAVE)led_pio.reset,(SLAVE)csr_bridge.reset) 1 1 3 430 790 750 860 1280
+preplace netloc FAN_OUT<net_container>soc_system</net_container>(SLAVE)csr_bridge.s0,(MASTER)hps_0.h2f_lw_axi_master,(SLAVE)mm_bridge_0.s0) 1 1 3 450 810 NJ 880 1240
+preplace netloc EXPORT<net_container>soc_system</net_container>(MASTER)soc_system.hps_0_h2f_reset,(MASTER)hps_0.h2f_reset) 1 3 2 NJ 1110 NJ
 preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.button_pio_external_connection,(SLAVE)button_pio.external_connection) 1 0 3 NJ 120 NJ 120 NJ
-preplace netloc POINT_TO_POINT<net_container>soc_system</net_container>(SLAVE)hps_0.f2h_sdram0_data,(MASTER)f2sdram_only_master.master) 1 2 1 690
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)hps_0.f2h_stm_hw_events,(SLAVE)soc_system.hps_0_f2h_stm_hw_events) 1 0 3 NJ 1070 NJ 1070 NJ
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)hps_0.hps_io,(SLAVE)soc_system.hps_0_hps_io) 1 0 3 NJ 1240 NJ 1240 NJ
-preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.bank_b_im_s2,(SLAVE)bank_b_im.s2) 1 0 4 NJ 280 NJ 280 NJ 440 NJ
-preplace netloc FAN_OUT<net_container>soc_system</net_container>(SLAVE)sysid_qsys.reset,(SLAVE)bank_b_re.reset1,(SLAVE)bank_a_im.reset1,(SLAVE)bank_b_im.reset1,(SLAVE)led_pio.reset,(MASTER)clk_0.clk_reset,(SLAVE)mm_bridge_0.reset,(SLAVE)f2sdram_only_master.clk_reset,(SLAVE)button_pio.reset,(SLAVE)jtag_uart.reset,(SLAVE)bank_a_re.reset1,(SLAVE)run_status_pio.reset,(SLAVE)ILC.reset_n,(SLAVE)fpga_only_master.clk_reset,(SLAVE)hps_only_master.clk_reset,(SLAVE)dipsw_pio.reset,(SLAVE)run_ctrl_pio.reset) 1 1 3 430 440 830 80 1200
+preplace netloc FAN_OUT<net_container>soc_system</net_container>(SLAVE)bank_a_re.s1,(MASTER)hps_0.h2f_axi_master,(SLAVE)bank_a_im.s1,(SLAVE)bank_b_im.s1,(SLAVE)bank_b_re.s1) 1 3 1 1260
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)dipsw_pio.external_connection,(SLAVE)soc_system.dipsw_pio_external_connection) 1 0 3 NJ 280 NJ 280 NJ
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)hps_0.hps_io,(SLAVE)soc_system.hps_0_hps_io) 1 0 3 NJ 1230 NJ 1230 NJ
+preplace netloc EXPORT<net_container>soc_system</net_container>(SLAVE)soc_system.bank_b_im_s2,(SLAVE)bank_b_im.s2) 1 0 4 NJ 320 NJ 320 NJ 440 NJ
 levelinfo -pg 1 0 200 1530
 levelinfo -hier soc_system 210 240 530 1010 1310 1400

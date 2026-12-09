@@ -114,6 +114,16 @@
 		.memory_mem_odt                        (<connected-to-memory_mem_odt>),                        //                               .mem_odt
 		.memory_mem_dm                         (<connected-to-memory_mem_dm>),                         //                               .mem_dm
 		.memory_oct_rzqin                      (<connected-to-memory_oct_rzqin>),                      //                               .oct_rzqin
-		.reset_reset_n                         (<connected-to-reset_reset_n>)                          //                          reset.reset_n
+		.reset_reset_n                         (<connected-to-reset_reset_n>),                         //                          reset.reset_n
+		.csr_bridge_m0_waitrequest             (<connected-to-csr_bridge_m0_waitrequest>),             //                  csr_bridge_m0.waitrequest
+		.csr_bridge_m0_readdata                (<connected-to-csr_bridge_m0_readdata>),                //                               .readdata
+		.csr_bridge_m0_readdatavalid           (<connected-to-csr_bridge_m0_readdatavalid>),           //                               .readdatavalid
+		.csr_bridge_m0_burstcount              (<connected-to-csr_bridge_m0_burstcount>),              //                               .burstcount
+		.csr_bridge_m0_writedata               (<connected-to-csr_bridge_m0_writedata>),               //                               .writedata
+		.csr_bridge_m0_address                 (<connected-to-csr_bridge_m0_address>),                 //                               .address
+		.csr_bridge_m0_write                   (<connected-to-csr_bridge_m0_write>),                   //                               .write
+		.csr_bridge_m0_read                    (<connected-to-csr_bridge_m0_read>),                    //                               .read
+		.csr_bridge_m0_byteenable              (<connected-to-csr_bridge_m0_byteenable>),              //                               .byteenable
+		.csr_bridge_m0_debugaccess             (<connected-to-csr_bridge_m0_debugaccess>)              //                               .debugaccess
 	);
 

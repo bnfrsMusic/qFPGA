@@ -34,6 +34,16 @@ module soc_system (
 		input  wire [3:0]  bank_b_re_s2_byteenable,               //                               .byteenable
 		input  wire [3:0]  button_pio_external_connection_export, // button_pio_external_connection.export
 		input  wire        clk_clk,                               //                            clk.clk
+		input  wire        csr_bridge_m0_waitrequest,             //                  csr_bridge_m0.waitrequest
+		input  wire [31:0] csr_bridge_m0_readdata,                //                               .readdata
+		input  wire        csr_bridge_m0_readdatavalid,           //                               .readdatavalid
+		output wire [0:0]  csr_bridge_m0_burstcount,              //                               .burstcount
+		output wire [31:0] csr_bridge_m0_writedata,               //                               .writedata
+		output wire [11:0] csr_bridge_m0_address,                 //                               .address
+		output wire        csr_bridge_m0_write,                   //                               .write
+		output wire        csr_bridge_m0_read,                    //                               .read
+		output wire [3:0]  csr_bridge_m0_byteenable,              //                               .byteenable
+		output wire        csr_bridge_m0_debugaccess,             //                               .debugaccess
 		input  wire [9:0]  dipsw_pio_external_connection_export,  //  dipsw_pio_external_connection.export
 		input  wire        hps_0_f2h_cold_reset_req_reset_n,      //       hps_0_f2h_cold_reset_req.reset_n
 		input  wire        hps_0_f2h_debug_reset_req_reset_n,     //      hps_0_f2h_debug_reset_req.reset_n
@@ -493,16 +503,16 @@ module soc_system (
 		.s0_read          (mm_interconnect_1_csr_bridge_s0_read),          //      .read
 		.s0_byteenable    (mm_interconnect_1_csr_bridge_s0_byteenable),    //      .byteenable
 		.s0_debugaccess   (mm_interconnect_1_csr_bridge_s0_debugaccess),   //      .debugaccess
-		.m0_waitrequest   (),                                              //    m0.waitrequest
-		.m0_readdata      (),                                              //      .readdata
-		.m0_readdatavalid (),                                              //      .readdatavalid
-		.m0_burstcount    (),                                              //      .burstcount
-		.m0_writedata     (),                                              //      .writedata
-		.m0_address       (),                                              //      .address
-		.m0_write         (),                                              //      .write
-		.m0_read          (),                                              //      .read
-		.m0_byteenable    (),                                              //      .byteenable
-		.m0_debugaccess   (),                                              //      .debugaccess
+		.m0_waitrequest   (csr_bridge_m0_waitrequest),                     //    m0.waitrequest
+		.m0_readdata      (csr_bridge_m0_readdata),                        //      .readdata
+		.m0_readdatavalid (csr_bridge_m0_readdatavalid),                   //      .readdatavalid
+		.m0_burstcount    (csr_bridge_m0_burstcount),                      //      .burstcount
+		.m0_writedata     (csr_bridge_m0_writedata),                       //      .writedata
+		.m0_address       (csr_bridge_m0_address),                         //      .address
+		.m0_write         (csr_bridge_m0_write),                           //      .write
+		.m0_read          (csr_bridge_m0_read),                            //      .read
+		.m0_byteenable    (csr_bridge_m0_byteenable),                      //      .byteenable
+		.m0_debugaccess   (csr_bridge_m0_debugaccess),                     //      .debugaccess
 		.s0_response      (),                                              // (terminated)
 		.m0_response      (2'b00)                                          // (terminated)
 	);

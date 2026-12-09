@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="soc_system" kind="soc_system" version="1.0" fabric="QSYS">
  <!-- Format version 18.0 614 (Future versions may contain additional information.) -->
- <!-- 2026.12.08.12:33:07 -->
+ <!-- 2026.12.08.14:36:19 -->
  <!-- A collection of modules and connections -->
  <parameter name="AUTO_GENERATION_ID">
   <type>java.lang.Integer</type>
-  <value>1796751186</value>
+  <value>1796758578</value>
   <derived>false</derived>
   <enabled>true</enabled>
   <visible>false</visible>
@@ -77,6 +77,26 @@
   <valid>true</valid>
   <sysinfo_type>RESET_DOMAIN</sysinfo_type>
   <sysinfo_arg>clk</sysinfo_arg>
+ </parameter>
+ <parameter name="AUTO_CSR_BRIDGE_M0_ADDRESS_MAP">
+  <type>com.altera.entityinterfaces.moduleext.AddressMap</type>
+  <value></value>
+  <derived>false</derived>
+  <enabled>true</enabled>
+  <visible>false</visible>
+  <valid>true</valid>
+  <sysinfo_type>ADDRESS_MAP</sysinfo_type>
+  <sysinfo_arg>csr_bridge_m0</sysinfo_arg>
+ </parameter>
+ <parameter name="AUTO_CSR_BRIDGE_M0_ADDRESS_WIDTH">
+  <type>com.altera.entityinterfaces.moduleext.AddressWidthType</type>
+  <value>AddressWidth = -1</value>
+  <derived>false</derived>
+  <enabled>true</enabled>
+  <visible>false</visible>
+  <valid>true</valid>
+  <sysinfo_type>ADDRESS_WIDTH</sysinfo_type>
+  <sysinfo_arg>csr_bridge_m0</sysinfo_arg>
  </parameter>
  <parameter name="deviceFamily">
   <type>java.lang.String</type>
@@ -27173,7 +27193,7 @@ parameters are a RESULT of the module parameters. -->
     <span>16</span>
    </memoryBlock>
    <memoryBlock>
-    <isBridge>true</isBridge>
+    <isBridge>false</isBridge>
     <moduleName>csr_bridge</moduleName>
     <slaveName>s0</slaveName>
     <name>csr_bridge.s0</name>
@@ -54210,7 +54230,7 @@ parameters are a RESULT of the module parameters. -->
     <span>16</span>
    </memoryBlock>
    <memoryBlock>
-    <isBridge>true</isBridge>
+    <isBridge>false</isBridge>
     <moduleName>csr_bridge</moduleName>
     <slaveName>s0</slaveName>
     <name>csr_bridge.s0</name>
@@ -56275,7 +56295,7 @@ parameters are a RESULT of the module parameters. -->
     <span>16</span>
    </memoryBlock>
    <memoryBlock>
-    <isBridge>true</isBridge>
+    <isBridge>false</isBridge>
     <moduleName>csr_bridge</moduleName>
     <slaveName>s0</slaveName>
     <name>csr_bridge.s0</name>
@@ -57194,7 +57214,7 @@ parameters are a RESULT of the module parameters. -->
     <span>16</span>
    </memoryBlock>
    <memoryBlock>
-    <isBridge>true</isBridge>
+    <isBridge>false</isBridge>
     <moduleName>csr_bridge</moduleName>
     <slaveName>s0</slaveName>
     <name>csr_bridge.s0</name>
@@ -88245,7 +88265,7 @@ the requested settings for a module instance. -->
   </assignment>
   <assignment>
    <name>embeddedsw.CMacro.TIMESTAMP</name>
-   <value>1796751186</value>
+   <value>1796758578</value>
   </assignment>
   <assignment>
    <name>embeddedsw.dts.compatible</name>
@@ -88265,7 +88285,7 @@ the requested settings for a module instance. -->
   </assignment>
   <assignment>
    <name>embeddedsw.dts.params.timestamp</name>
-   <value>1796751186</value>
+   <value>1796758578</value>
   </assignment>
   <assignment>
    <name>embeddedsw.dts.vendor</name>
@@ -88281,7 +88301,7 @@ the requested settings for a module instance. -->
   </parameter>
   <parameter name="timestamp">
    <type>int</type>
-   <value>1796751186</value>
+   <value>1796758578</value>
    <derived>true</derived>
    <enabled>false</enabled>
    <visible>false</visible>

@@ -279,6 +279,11 @@
    dir="end" />
  <interface name="clk" internal="clk_0.clk_in" type="clock" dir="end" />
  <interface
+   name="csr_bridge_m0"
+   internal="csr_bridge.m0"
+   type="avalon"
+   dir="start" />
+ <interface
    name="dipsw_pio_external_connection"
    internal="dipsw_pio.external_connection"
    type="conduit"
@@ -331,7 +336,7 @@
    version="18.0"
    enabled="1">
   <parameter name="allowInSystemMemoryContentEditor" value="false" />
-  <parameter name="autoInitializationFileName">soc_system_bank_a_im</parameter>
+  <parameter name="autoInitializationFileName">$${FILENAME}_bank_a_im</parameter>
   <parameter name="blockType" value="AUTO" />
   <parameter name="copyInitFile" value="false" />
   <parameter name="dataWidth" value="32" />
@@ -363,7 +368,7 @@
    version="18.0"
    enabled="1">
   <parameter name="allowInSystemMemoryContentEditor" value="false" />
-  <parameter name="autoInitializationFileName">soc_system_bank_a_re</parameter>
+  <parameter name="autoInitializationFileName">$${FILENAME}_bank_a_re</parameter>
   <parameter name="blockType" value="AUTO" />
   <parameter name="copyInitFile" value="false" />
   <parameter name="dataWidth" value="32" />
@@ -395,7 +400,7 @@
    version="18.0"
    enabled="1">
   <parameter name="allowInSystemMemoryContentEditor" value="false" />
-  <parameter name="autoInitializationFileName">soc_system_bank_b_im</parameter>
+  <parameter name="autoInitializationFileName">$${FILENAME}_bank_b_im</parameter>
   <parameter name="blockType" value="AUTO" />
   <parameter name="copyInitFile" value="false" />
   <parameter name="dataWidth" value="32" />
@@ -427,7 +432,7 @@
    version="18.0"
    enabled="1">
   <parameter name="allowInSystemMemoryContentEditor" value="false" />
-  <parameter name="autoInitializationFileName">soc_system_bank_b_re</parameter>
+  <parameter name="autoInitializationFileName">$${FILENAME}_bank_b_re</parameter>
   <parameter name="blockType" value="AUTO" />
   <parameter name="copyInitFile" value="false" />
   <parameter name="dataWidth" value="32" />

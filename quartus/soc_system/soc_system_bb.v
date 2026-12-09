@@ -115,7 +115,17 @@ module soc_system (
 	memory_mem_odt,
 	memory_mem_dm,
 	memory_oct_rzqin,
-	reset_reset_n);	
+	reset_reset_n,
+	csr_bridge_m0_waitrequest,
+	csr_bridge_m0_readdata,
+	csr_bridge_m0_readdatavalid,
+	csr_bridge_m0_burstcount,
+	csr_bridge_m0_writedata,
+	csr_bridge_m0_address,
+	csr_bridge_m0_write,
+	csr_bridge_m0_read,
+	csr_bridge_m0_byteenable,
+	csr_bridge_m0_debugaccess);	
 
 	input	[10:0]	bank_a_im_s2_address;
 	input		bank_a_im_s2_chipselect;
@@ -233,4 +243,14 @@ module soc_system (
 	output	[3:0]	memory_mem_dm;
 	input		memory_oct_rzqin;
 	input		reset_reset_n;
+	input		csr_bridge_m0_waitrequest;
+	input	[31:0]	csr_bridge_m0_readdata;
+	input		csr_bridge_m0_readdatavalid;
+	output	[0:0]	csr_bridge_m0_burstcount;
+	output	[31:0]	csr_bridge_m0_writedata;
+	output	[11:0]	csr_bridge_m0_address;
+	output		csr_bridge_m0_write;
+	output		csr_bridge_m0_read;
+	output	[3:0]	csr_bridge_m0_byteenable;
+	output		csr_bridge_m0_debugaccess;
 endmodule
