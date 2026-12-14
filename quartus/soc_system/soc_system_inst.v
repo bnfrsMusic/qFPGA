@@ -29,6 +29,16 @@
 		.bank_b_re_s2_byteenable               (<connected-to-bank_b_re_s2_byteenable>),               //                               .byteenable
 		.button_pio_external_connection_export (<connected-to-button_pio_external_connection_export>), // button_pio_external_connection.export
 		.clk_clk                               (<connected-to-clk_clk>),                               //                            clk.clk
+		.csr_bridge_m0_waitrequest             (<connected-to-csr_bridge_m0_waitrequest>),             //                  csr_bridge_m0.waitrequest
+		.csr_bridge_m0_readdata                (<connected-to-csr_bridge_m0_readdata>),                //                               .readdata
+		.csr_bridge_m0_readdatavalid           (<connected-to-csr_bridge_m0_readdatavalid>),           //                               .readdatavalid
+		.csr_bridge_m0_burstcount              (<connected-to-csr_bridge_m0_burstcount>),              //                               .burstcount
+		.csr_bridge_m0_writedata               (<connected-to-csr_bridge_m0_writedata>),               //                               .writedata
+		.csr_bridge_m0_address                 (<connected-to-csr_bridge_m0_address>),                 //                               .address
+		.csr_bridge_m0_write                   (<connected-to-csr_bridge_m0_write>),                   //                               .write
+		.csr_bridge_m0_read                    (<connected-to-csr_bridge_m0_read>),                    //                               .read
+		.csr_bridge_m0_byteenable              (<connected-to-csr_bridge_m0_byteenable>),              //                               .byteenable
+		.csr_bridge_m0_debugaccess             (<connected-to-csr_bridge_m0_debugaccess>),             //                               .debugaccess
 		.dipsw_pio_external_connection_export  (<connected-to-dipsw_pio_external_connection_export>),  //  dipsw_pio_external_connection.export
 		.hps_0_f2h_cold_reset_req_reset_n      (<connected-to-hps_0_f2h_cold_reset_req_reset_n>),      //       hps_0_f2h_cold_reset_req.reset_n
 		.hps_0_f2h_debug_reset_req_reset_n     (<connected-to-hps_0_f2h_debug_reset_req_reset_n>),     //      hps_0_f2h_debug_reset_req.reset_n
@@ -115,15 +125,19 @@
 		.memory_mem_dm                         (<connected-to-memory_mem_dm>),                         //                               .mem_dm
 		.memory_oct_rzqin                      (<connected-to-memory_oct_rzqin>),                      //                               .oct_rzqin
 		.reset_reset_n                         (<connected-to-reset_reset_n>),                         //                          reset.reset_n
-		.csr_bridge_m0_waitrequest             (<connected-to-csr_bridge_m0_waitrequest>),             //                  csr_bridge_m0.waitrequest
-		.csr_bridge_m0_readdata                (<connected-to-csr_bridge_m0_readdata>),                //                               .readdata
-		.csr_bridge_m0_readdatavalid           (<connected-to-csr_bridge_m0_readdatavalid>),           //                               .readdatavalid
-		.csr_bridge_m0_burstcount              (<connected-to-csr_bridge_m0_burstcount>),              //                               .burstcount
-		.csr_bridge_m0_writedata               (<connected-to-csr_bridge_m0_writedata>),               //                               .writedata
-		.csr_bridge_m0_address                 (<connected-to-csr_bridge_m0_address>),                 //                               .address
-		.csr_bridge_m0_write                   (<connected-to-csr_bridge_m0_write>),                   //                               .write
-		.csr_bridge_m0_read                    (<connected-to-csr_bridge_m0_read>),                    //                               .read
-		.csr_bridge_m0_byteenable              (<connected-to-csr_bridge_m0_byteenable>),              //                               .byteenable
-		.csr_bridge_m0_debugaccess             (<connected-to-csr_bridge_m0_debugaccess>)              //                               .debugaccess
+		.instr_lo_s2_address                   (<connected-to-instr_lo_s2_address>),                   //                    instr_lo_s2.address
+		.instr_lo_s2_chipselect                (<connected-to-instr_lo_s2_chipselect>),                //                               .chipselect
+		.instr_lo_s2_clken                     (<connected-to-instr_lo_s2_clken>),                     //                               .clken
+		.instr_lo_s2_write                     (<connected-to-instr_lo_s2_write>),                     //                               .write
+		.instr_lo_s2_readdata                  (<connected-to-instr_lo_s2_readdata>),                  //                               .readdata
+		.instr_lo_s2_writedata                 (<connected-to-instr_lo_s2_writedata>),                 //                               .writedata
+		.instr_lo_s2_byteenable                (<connected-to-instr_lo_s2_byteenable>),                //                               .byteenable
+		.instr_hi_s2_address                   (<connected-to-instr_hi_s2_address>),                   //                    instr_hi_s2.address
+		.instr_hi_s2_chipselect                (<connected-to-instr_hi_s2_chipselect>),                //                               .chipselect
+		.instr_hi_s2_clken                     (<connected-to-instr_hi_s2_clken>),                     //                               .clken
+		.instr_hi_s2_write                     (<connected-to-instr_hi_s2_write>),                     //                               .write
+		.instr_hi_s2_readdata                  (<connected-to-instr_hi_s2_readdata>),                  //                               .readdata
+		.instr_hi_s2_writedata                 (<connected-to-instr_hi_s2_writedata>),                 //                               .writedata
+		.instr_hi_s2_byteenable                (<connected-to-instr_hi_s2_byteenable>)                 //                               .byteenable
 	);
 

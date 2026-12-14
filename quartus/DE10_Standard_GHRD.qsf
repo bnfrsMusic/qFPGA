@@ -1009,12 +1009,12 @@ set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sequencer.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sweeper.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/bankPorts.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/csr.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/addressGen.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/tb.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/runner.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/gateEngine.sv
 set_global_assignment -name SDC_FILE DE10_Standard_GHRD.sdc
 set_global_assignment -name VERILOG_FILE ip/debounce/debounce.v

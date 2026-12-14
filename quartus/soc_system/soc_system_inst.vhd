@@ -30,6 +30,16 @@
 			bank_b_re_s2_byteenable               : in    std_logic_vector(3 downto 0)  := (others => 'X'); -- byteenable
 			button_pio_external_connection_export : in    std_logic_vector(3 downto 0)  := (others => 'X'); -- export
 			clk_clk                               : in    std_logic                     := 'X';             -- clk
+			csr_bridge_m0_waitrequest             : in    std_logic                     := 'X';             -- waitrequest
+			csr_bridge_m0_readdata                : in    std_logic_vector(31 downto 0) := (others => 'X'); -- readdata
+			csr_bridge_m0_readdatavalid           : in    std_logic                     := 'X';             -- readdatavalid
+			csr_bridge_m0_burstcount              : out   std_logic_vector(0 downto 0);                     -- burstcount
+			csr_bridge_m0_writedata               : out   std_logic_vector(31 downto 0);                    -- writedata
+			csr_bridge_m0_address                 : out   std_logic_vector(11 downto 0);                    -- address
+			csr_bridge_m0_write                   : out   std_logic;                                        -- write
+			csr_bridge_m0_read                    : out   std_logic;                                        -- read
+			csr_bridge_m0_byteenable              : out   std_logic_vector(3 downto 0);                     -- byteenable
+			csr_bridge_m0_debugaccess             : out   std_logic;                                        -- debugaccess
 			dipsw_pio_external_connection_export  : in    std_logic_vector(9 downto 0)  := (others => 'X'); -- export
 			hps_0_f2h_cold_reset_req_reset_n      : in    std_logic                     := 'X';             -- reset_n
 			hps_0_f2h_debug_reset_req_reset_n     : in    std_logic                     := 'X';             -- reset_n
@@ -116,16 +126,20 @@
 			memory_mem_dm                         : out   std_logic_vector(3 downto 0);                     -- mem_dm
 			memory_oct_rzqin                      : in    std_logic                     := 'X';             -- oct_rzqin
 			reset_reset_n                         : in    std_logic                     := 'X';             -- reset_n
-			csr_bridge_m0_waitrequest             : in    std_logic                     := 'X';             -- waitrequest
-			csr_bridge_m0_readdata                : in    std_logic_vector(31 downto 0) := (others => 'X'); -- readdata
-			csr_bridge_m0_readdatavalid           : in    std_logic                     := 'X';             -- readdatavalid
-			csr_bridge_m0_burstcount              : out   std_logic_vector(0 downto 0);                     -- burstcount
-			csr_bridge_m0_writedata               : out   std_logic_vector(31 downto 0);                    -- writedata
-			csr_bridge_m0_address                 : out   std_logic_vector(11 downto 0);                    -- address
-			csr_bridge_m0_write                   : out   std_logic;                                        -- write
-			csr_bridge_m0_read                    : out   std_logic;                                        -- read
-			csr_bridge_m0_byteenable              : out   std_logic_vector(3 downto 0);                     -- byteenable
-			csr_bridge_m0_debugaccess             : out   std_logic                                         -- debugaccess
+			instr_lo_s2_address                   : in    std_logic_vector(9 downto 0)  := (others => 'X'); -- address
+			instr_lo_s2_chipselect                : in    std_logic                     := 'X';             -- chipselect
+			instr_lo_s2_clken                     : in    std_logic                     := 'X';             -- clken
+			instr_lo_s2_write                     : in    std_logic                     := 'X';             -- write
+			instr_lo_s2_readdata                  : out   std_logic_vector(31 downto 0);                    -- readdata
+			instr_lo_s2_writedata                 : in    std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
+			instr_lo_s2_byteenable                : in    std_logic_vector(3 downto 0)  := (others => 'X'); -- byteenable
+			instr_hi_s2_address                   : in    std_logic_vector(9 downto 0)  := (others => 'X'); -- address
+			instr_hi_s2_chipselect                : in    std_logic                     := 'X';             -- chipselect
+			instr_hi_s2_clken                     : in    std_logic                     := 'X';             -- clken
+			instr_hi_s2_write                     : in    std_logic                     := 'X';             -- write
+			instr_hi_s2_readdata                  : out   std_logic_vector(31 downto 0);                    -- readdata
+			instr_hi_s2_writedata                 : in    std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
+			instr_hi_s2_byteenable                : in    std_logic_vector(3 downto 0)  := (others => 'X')  -- byteenable
 		);
 	end component soc_system;
 
@@ -161,6 +175,16 @@
 			bank_b_re_s2_byteenable               => CONNECTED_TO_bank_b_re_s2_byteenable,               --                               .byteenable
 			button_pio_external_connection_export => CONNECTED_TO_button_pio_external_connection_export, -- button_pio_external_connection.export
 			clk_clk                               => CONNECTED_TO_clk_clk,                               --                            clk.clk
+			csr_bridge_m0_waitrequest             => CONNECTED_TO_csr_bridge_m0_waitrequest,             --                  csr_bridge_m0.waitrequest
+			csr_bridge_m0_readdata                => CONNECTED_TO_csr_bridge_m0_readdata,                --                               .readdata
+			csr_bridge_m0_readdatavalid           => CONNECTED_TO_csr_bridge_m0_readdatavalid,           --                               .readdatavalid
+			csr_bridge_m0_burstcount              => CONNECTED_TO_csr_bridge_m0_burstcount,              --                               .burstcount
+			csr_bridge_m0_writedata               => CONNECTED_TO_csr_bridge_m0_writedata,               --                               .writedata
+			csr_bridge_m0_address                 => CONNECTED_TO_csr_bridge_m0_address,                 --                               .address
+			csr_bridge_m0_write                   => CONNECTED_TO_csr_bridge_m0_write,                   --                               .write
+			csr_bridge_m0_read                    => CONNECTED_TO_csr_bridge_m0_read,                    --                               .read
+			csr_bridge_m0_byteenable              => CONNECTED_TO_csr_bridge_m0_byteenable,              --                               .byteenable
+			csr_bridge_m0_debugaccess             => CONNECTED_TO_csr_bridge_m0_debugaccess,             --                               .debugaccess
 			dipsw_pio_external_connection_export  => CONNECTED_TO_dipsw_pio_external_connection_export,  --  dipsw_pio_external_connection.export
 			hps_0_f2h_cold_reset_req_reset_n      => CONNECTED_TO_hps_0_f2h_cold_reset_req_reset_n,      --       hps_0_f2h_cold_reset_req.reset_n
 			hps_0_f2h_debug_reset_req_reset_n     => CONNECTED_TO_hps_0_f2h_debug_reset_req_reset_n,     --      hps_0_f2h_debug_reset_req.reset_n
@@ -247,15 +271,19 @@
 			memory_mem_dm                         => CONNECTED_TO_memory_mem_dm,                         --                               .mem_dm
 			memory_oct_rzqin                      => CONNECTED_TO_memory_oct_rzqin,                      --                               .oct_rzqin
 			reset_reset_n                         => CONNECTED_TO_reset_reset_n,                         --                          reset.reset_n
-			csr_bridge_m0_waitrequest             => CONNECTED_TO_csr_bridge_m0_waitrequest,             --                  csr_bridge_m0.waitrequest
-			csr_bridge_m0_readdata                => CONNECTED_TO_csr_bridge_m0_readdata,                --                               .readdata
-			csr_bridge_m0_readdatavalid           => CONNECTED_TO_csr_bridge_m0_readdatavalid,           --                               .readdatavalid
-			csr_bridge_m0_burstcount              => CONNECTED_TO_csr_bridge_m0_burstcount,              --                               .burstcount
-			csr_bridge_m0_writedata               => CONNECTED_TO_csr_bridge_m0_writedata,               --                               .writedata
-			csr_bridge_m0_address                 => CONNECTED_TO_csr_bridge_m0_address,                 --                               .address
-			csr_bridge_m0_write                   => CONNECTED_TO_csr_bridge_m0_write,                   --                               .write
-			csr_bridge_m0_read                    => CONNECTED_TO_csr_bridge_m0_read,                    --                               .read
-			csr_bridge_m0_byteenable              => CONNECTED_TO_csr_bridge_m0_byteenable,              --                               .byteenable
-			csr_bridge_m0_debugaccess             => CONNECTED_TO_csr_bridge_m0_debugaccess              --                               .debugaccess
+			instr_lo_s2_address                   => CONNECTED_TO_instr_lo_s2_address,                   --                    instr_lo_s2.address
+			instr_lo_s2_chipselect                => CONNECTED_TO_instr_lo_s2_chipselect,                --                               .chipselect
+			instr_lo_s2_clken                     => CONNECTED_TO_instr_lo_s2_clken,                     --                               .clken
+			instr_lo_s2_write                     => CONNECTED_TO_instr_lo_s2_write,                     --                               .write
+			instr_lo_s2_readdata                  => CONNECTED_TO_instr_lo_s2_readdata,                  --                               .readdata
+			instr_lo_s2_writedata                 => CONNECTED_TO_instr_lo_s2_writedata,                 --                               .writedata
+			instr_lo_s2_byteenable                => CONNECTED_TO_instr_lo_s2_byteenable,                --                               .byteenable
+			instr_hi_s2_address                   => CONNECTED_TO_instr_hi_s2_address,                   --                    instr_hi_s2.address
+			instr_hi_s2_chipselect                => CONNECTED_TO_instr_hi_s2_chipselect,                --                               .chipselect
+			instr_hi_s2_clken                     => CONNECTED_TO_instr_hi_s2_clken,                     --                               .clken
+			instr_hi_s2_write                     => CONNECTED_TO_instr_hi_s2_write,                     --                               .write
+			instr_hi_s2_readdata                  => CONNECTED_TO_instr_hi_s2_readdata,                  --                               .readdata
+			instr_hi_s2_writedata                 => CONNECTED_TO_instr_hi_s2_writedata,                 --                               .writedata
+			instr_hi_s2_byteenable                => CONNECTED_TO_instr_hi_s2_byteenable                 --                               .byteenable
 		);
 

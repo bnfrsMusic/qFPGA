@@ -230,12 +230,27 @@ module DE10_Standard_GHRD(
   wire        csr_read, csr_write, csr_readdatavalid, csr_waitrequest;
   wire [31:0] csr_writedata, csr_readdata;
   wire [3:0]  csr_byteenable;
-  // csr <-> sweeper
-  wire        sw_start, sw_soft_reset, sw_busy, sw_done, sw_err, sw_src_bank, sw_sat_pulse, csr_status_done;
+  // csr <-> sequencer
+  wire        cs_start, cs_soft_reset, csr_status_done, gate_pulse;
+  wire [3:0]  cs_n;
+  wire [10:0] cs_prog_len;
+  wire [3:0]  mat_sel;
+  wire [143:0] sw_mat;
+  wire        seq_busy, seq_done, seq_err;
+  wire [2:0]  seq_err_code;
+  wire [10:0] seq_err_pc;
+  // sequencer <-> sweeper
+  wire        sw_start, sw_busy, sw_done, sw_err, sw_src_bank, sw_sat_pulse;
   wire [3:0]  sw_n, sw_target;
   wire [10:0] sw_mask, sw_val;
-  wire [143:0] sw_mat;
   wire [2:0]  sw_err_code;
+  // sequencer <-> bank_ports (INIT_BASIS writes)
+  wire        init_en;
+  wire [10:0] init_addr;
+  wire signed [17:0] init_re, init_im;
+  // sequencer <-> instruction RAMs (port s2 of instr_lo / instr_hi)
+  wire [9:0]  instr_addr;
+  wire [31:0] instr_lo_rd, instr_hi_rd;
   // sweeper <-> banks
   wire [10:0] src_rd_addr, dst_wr_addr;
   wire        dst_wr_en;
@@ -396,24 +411,54 @@ soc_system u0 (
 		  .bank_b_im_s2_write      ( b_we ),
 		  .bank_b_im_s2_readdata   ( b_rdata_im ),
 		  .bank_b_im_s2_writedata  ( b_wdata_im ),
-		  .bank_b_im_s2_byteenable ( 4'b1111 )
+		  .bank_b_im_s2_byteenable ( 4'b1111 ),
+
+		  // ---- Step 5: instruction memory, port s2 (read by the sequencer) ----
+		  .instr_lo_s2_address    ( instr_addr ),
+		  .instr_lo_s2_chipselect ( 1'b1 ),
+		  .instr_lo_s2_clken      ( 1'b1 ),
+		  .instr_lo_s2_write      ( 1'b0 ),
+		  .instr_lo_s2_readdata   ( instr_lo_rd ),
+		  .instr_lo_s2_writedata  ( 32'd0 ),
+		  .instr_lo_s2_byteenable ( 4'b1111 ),
+		  .instr_hi_s2_address    ( instr_addr ),
+		  .instr_hi_s2_chipselect ( 1'b1 ),
+		  .instr_hi_s2_clken      ( 1'b1 ),
+		  .instr_hi_s2_write      ( 1'b0 ),
+		  .instr_hi_s2_readdata   ( instr_hi_rd ),
+		  .instr_hi_s2_writedata  ( 32'd0 ),
+		  .instr_hi_s2_byteenable ( 4'b1111 )
     );
 
-//===================CSR + sweeper + gate engine===================
+//===================CSR + sequencer + sweeper + gate engine===================
   csr #(.N_MAX(11), .DATA_WIDTH(18)) csr_inst (
     .clk(fpga_clk_50), .rst_n(hps_fpga_reset_n),
     .address(csr_address), .read(csr_read), .write(csr_write),
     .writedata(csr_writedata), .byteenable(csr_byteenable),
     .readdata(csr_readdata), .readdatavalid(csr_readdatavalid), .waitrequest(csr_waitrequest),
-    .start(sw_start), .soft_reset(sw_soft_reset),
-    .n_qubits(sw_n), .target(sw_target), .ctrl_mask(sw_mask), .ctrl_val(sw_val), .mat_flat(sw_mat),
-    .busy(sw_busy), .done(sw_done), .err(sw_err), .err_code(sw_err_code),
-    .src_bank(sw_src_bank), .sat_pulse(sw_sat_pulse), .status_done(csr_status_done)
+    .start(cs_start), .soft_reset(cs_soft_reset),
+    .n_qubits(cs_n), .prog_len(cs_prog_len),
+    .mat_sel(mat_sel), .mat_flat(sw_mat),
+    .busy(seq_busy), .done(seq_done), .err(seq_err), .err_code(seq_err_code), .err_pc(seq_err_pc),
+    .gate_pulse(gate_pulse), .sat_pulse(sw_sat_pulse),
+    .src_bank(sw_src_bank), .status_done(csr_status_done)
+  );
+
+  sequencer #(.N_MAX(11), .DATA_WIDTH(18)) sequencer_inst (
+    .clk(fpga_clk_50), .rst_n(hps_fpga_reset_n),
+    .start(cs_start), .n_qubits(cs_n), .prog_len(cs_prog_len),
+    .instr_addr(instr_addr), .instr_lo(instr_lo_rd), .instr_hi(instr_hi_rd),
+    .mat_sel(mat_sel),
+    .sw_start(sw_start), .sw_n(sw_n), .sw_target(sw_target), .sw_mask(sw_mask), .sw_val(sw_val),
+    .sw_done(sw_done), .sw_err(sw_err), .sw_err_code(sw_err_code),
+    .init_en(init_en), .init_addr(init_addr), .init_re(init_re), .init_im(init_im),
+    .busy(seq_busy), .done(seq_done), .err(seq_err), .err_code(seq_err_code), .err_pc(seq_err_pc),
+    .gate_pulse(gate_pulse)
   );
 
   sweeper #(.N_MAX(11), .DATA_WIDTH(18), .TAG_WIDTH(16), .RAM_LAT(1)) sweeper_inst (
     .clk(fpga_clk_50), .rst_n(hps_fpga_reset_n),
-    .start(sw_start), .soft_reset(sw_soft_reset),
+    .start(sw_start), .soft_reset(cs_soft_reset),
     .n(sw_n), .target(sw_target), .ctrl_mask(sw_mask), .ctrl_val(sw_val), .mat_flat(sw_mat),
     .busy(sw_busy), .done(sw_done), .err(sw_err), .err_code(sw_err_code),
     .src_bank(sw_src_bank), .sat_pulse(sw_sat_pulse),
@@ -434,6 +479,7 @@ soc_system u0 (
     .src_bank(sw_src_bank),
     .src_rd_addr(src_rd_addr), .dst_wr_en(dst_wr_en), .dst_wr_addr(dst_wr_addr),
     .dst_wr_re(dst_wr_re), .dst_wr_im(dst_wr_im), .src_rd_re(src_rd_re), .src_rd_im(src_rd_im),
+    .init_en(init_en), .init_addr(init_addr), .init_re(init_re), .init_im(init_im),
     .a_addr(a_addr), .a_we(a_we), .a_wdata_re(a_wdata_re), .a_wdata_im(a_wdata_im),
     .a_rdata_re(a_rdata_re), .a_rdata_im(a_rdata_im),
     .b_addr(b_addr), .b_we(b_we), .b_wdata_re(b_wdata_re), .b_wdata_im(b_wdata_im),

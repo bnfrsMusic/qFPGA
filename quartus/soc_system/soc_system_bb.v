@@ -30,6 +30,16 @@ module soc_system (
 	bank_b_re_s2_byteenable,
 	button_pio_external_connection_export,
 	clk_clk,
+	csr_bridge_m0_waitrequest,
+	csr_bridge_m0_readdata,
+	csr_bridge_m0_readdatavalid,
+	csr_bridge_m0_burstcount,
+	csr_bridge_m0_writedata,
+	csr_bridge_m0_address,
+	csr_bridge_m0_write,
+	csr_bridge_m0_read,
+	csr_bridge_m0_byteenable,
+	csr_bridge_m0_debugaccess,
 	dipsw_pio_external_connection_export,
 	hps_0_f2h_cold_reset_req_reset_n,
 	hps_0_f2h_debug_reset_req_reset_n,
@@ -116,16 +126,20 @@ module soc_system (
 	memory_mem_dm,
 	memory_oct_rzqin,
 	reset_reset_n,
-	csr_bridge_m0_waitrequest,
-	csr_bridge_m0_readdata,
-	csr_bridge_m0_readdatavalid,
-	csr_bridge_m0_burstcount,
-	csr_bridge_m0_writedata,
-	csr_bridge_m0_address,
-	csr_bridge_m0_write,
-	csr_bridge_m0_read,
-	csr_bridge_m0_byteenable,
-	csr_bridge_m0_debugaccess);	
+	instr_lo_s2_address,
+	instr_lo_s2_chipselect,
+	instr_lo_s2_clken,
+	instr_lo_s2_write,
+	instr_lo_s2_readdata,
+	instr_lo_s2_writedata,
+	instr_lo_s2_byteenable,
+	instr_hi_s2_address,
+	instr_hi_s2_chipselect,
+	instr_hi_s2_clken,
+	instr_hi_s2_write,
+	instr_hi_s2_readdata,
+	instr_hi_s2_writedata,
+	instr_hi_s2_byteenable);	
 
 	input	[10:0]	bank_a_im_s2_address;
 	input		bank_a_im_s2_chipselect;
@@ -157,6 +171,16 @@ module soc_system (
 	input	[3:0]	bank_b_re_s2_byteenable;
 	input	[3:0]	button_pio_external_connection_export;
 	input		clk_clk;
+	input		csr_bridge_m0_waitrequest;
+	input	[31:0]	csr_bridge_m0_readdata;
+	input		csr_bridge_m0_readdatavalid;
+	output	[0:0]	csr_bridge_m0_burstcount;
+	output	[31:0]	csr_bridge_m0_writedata;
+	output	[11:0]	csr_bridge_m0_address;
+	output		csr_bridge_m0_write;
+	output		csr_bridge_m0_read;
+	output	[3:0]	csr_bridge_m0_byteenable;
+	output		csr_bridge_m0_debugaccess;
 	input	[9:0]	dipsw_pio_external_connection_export;
 	input		hps_0_f2h_cold_reset_req_reset_n;
 	input		hps_0_f2h_debug_reset_req_reset_n;
@@ -243,14 +267,18 @@ module soc_system (
 	output	[3:0]	memory_mem_dm;
 	input		memory_oct_rzqin;
 	input		reset_reset_n;
-	input		csr_bridge_m0_waitrequest;
-	input	[31:0]	csr_bridge_m0_readdata;
-	input		csr_bridge_m0_readdatavalid;
-	output	[0:0]	csr_bridge_m0_burstcount;
-	output	[31:0]	csr_bridge_m0_writedata;
-	output	[11:0]	csr_bridge_m0_address;
-	output		csr_bridge_m0_write;
-	output		csr_bridge_m0_read;
-	output	[3:0]	csr_bridge_m0_byteenable;
-	output		csr_bridge_m0_debugaccess;
+	input	[9:0]	instr_lo_s2_address;
+	input		instr_lo_s2_chipselect;
+	input		instr_lo_s2_clken;
+	input		instr_lo_s2_write;
+	output	[31:0]	instr_lo_s2_readdata;
+	input	[31:0]	instr_lo_s2_writedata;
+	input	[3:0]	instr_lo_s2_byteenable;
+	input	[9:0]	instr_hi_s2_address;
+	input		instr_hi_s2_chipselect;
+	input		instr_hi_s2_clken;
+	input		instr_hi_s2_write;
+	output	[31:0]	instr_hi_s2_readdata;
+	input	[31:0]	instr_hi_s2_writedata;
+	input	[3:0]	instr_hi_s2_byteenable;
 endmodule

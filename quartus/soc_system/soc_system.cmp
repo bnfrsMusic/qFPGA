@@ -108,6 +108,20 @@
 			hps_0_hps_io_hps_io_gpio_inst_GPIO53  : inout std_logic                     := 'X';             -- hps_io_gpio_inst_GPIO53
 			hps_0_hps_io_hps_io_gpio_inst_GPIO54  : inout std_logic                     := 'X';             -- hps_io_gpio_inst_GPIO54
 			hps_0_hps_io_hps_io_gpio_inst_GPIO61  : inout std_logic                     := 'X';             -- hps_io_gpio_inst_GPIO61
+			instr_hi_s2_address                   : in    std_logic_vector(9 downto 0)  := (others => 'X'); -- address
+			instr_hi_s2_chipselect                : in    std_logic                     := 'X';             -- chipselect
+			instr_hi_s2_clken                     : in    std_logic                     := 'X';             -- clken
+			instr_hi_s2_write                     : in    std_logic                     := 'X';             -- write
+			instr_hi_s2_readdata                  : out   std_logic_vector(31 downto 0);                    -- readdata
+			instr_hi_s2_writedata                 : in    std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
+			instr_hi_s2_byteenable                : in    std_logic_vector(3 downto 0)  := (others => 'X'); -- byteenable
+			instr_lo_s2_address                   : in    std_logic_vector(9 downto 0)  := (others => 'X'); -- address
+			instr_lo_s2_chipselect                : in    std_logic                     := 'X';             -- chipselect
+			instr_lo_s2_clken                     : in    std_logic                     := 'X';             -- clken
+			instr_lo_s2_write                     : in    std_logic                     := 'X';             -- write
+			instr_lo_s2_readdata                  : out   std_logic_vector(31 downto 0);                    -- readdata
+			instr_lo_s2_writedata                 : in    std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
+			instr_lo_s2_byteenable                : in    std_logic_vector(3 downto 0)  := (others => 'X'); -- byteenable
 			led_pio_external_connection_export    : out   std_logic_vector(9 downto 0);                     -- export
 			memory_mem_a                          : out   std_logic_vector(14 downto 0);                    -- mem_a
 			memory_mem_ba                         : out   std_logic_vector(2 downto 0);                     -- mem_ba

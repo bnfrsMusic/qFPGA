@@ -112,6 +112,20 @@ module soc_system (
 		inout  wire        hps_0_hps_io_hps_io_gpio_inst_GPIO53,  //                               .hps_io_gpio_inst_GPIO53
 		inout  wire        hps_0_hps_io_hps_io_gpio_inst_GPIO54,  //                               .hps_io_gpio_inst_GPIO54
 		inout  wire        hps_0_hps_io_hps_io_gpio_inst_GPIO61,  //                               .hps_io_gpio_inst_GPIO61
+		input  wire [9:0]  instr_hi_s2_address,                   //                    instr_hi_s2.address
+		input  wire        instr_hi_s2_chipselect,                //                               .chipselect
+		input  wire        instr_hi_s2_clken,                     //                               .clken
+		input  wire        instr_hi_s2_write,                     //                               .write
+		output wire [31:0] instr_hi_s2_readdata,                  //                               .readdata
+		input  wire [31:0] instr_hi_s2_writedata,                 //                               .writedata
+		input  wire [3:0]  instr_hi_s2_byteenable,                //                               .byteenable
+		input  wire [9:0]  instr_lo_s2_address,                   //                    instr_lo_s2.address
+		input  wire        instr_lo_s2_chipselect,                //                               .chipselect
+		input  wire        instr_lo_s2_clken,                     //                               .clken
+		input  wire        instr_lo_s2_write,                     //                               .write
+		output wire [31:0] instr_lo_s2_readdata,                  //                               .readdata
+		input  wire [31:0] instr_lo_s2_writedata,                 //                               .writedata
+		input  wire [3:0]  instr_lo_s2_byteenable,                //                               .byteenable
 		output wire [9:0]  led_pio_external_connection_export,    //    led_pio_external_connection.export
 		output wire [14:0] memory_mem_a,                          //                         memory.mem_a
 		output wire [2:0]  memory_mem_ba,                         //                               .mem_ba
@@ -196,6 +210,20 @@ module soc_system (
 	wire          mm_interconnect_0_bank_b_re_s1_write;                      // mm_interconnect_0:bank_b_re_s1_write -> bank_b_re:write
 	wire   [31:0] mm_interconnect_0_bank_b_re_s1_writedata;                  // mm_interconnect_0:bank_b_re_s1_writedata -> bank_b_re:writedata
 	wire          mm_interconnect_0_bank_b_re_s1_clken;                      // mm_interconnect_0:bank_b_re_s1_clken -> bank_b_re:clken
+	wire          mm_interconnect_0_instr_lo_s1_chipselect;                  // mm_interconnect_0:instr_lo_s1_chipselect -> instr_lo:chipselect
+	wire   [31:0] mm_interconnect_0_instr_lo_s1_readdata;                    // instr_lo:readdata -> mm_interconnect_0:instr_lo_s1_readdata
+	wire    [9:0] mm_interconnect_0_instr_lo_s1_address;                     // mm_interconnect_0:instr_lo_s1_address -> instr_lo:address
+	wire    [3:0] mm_interconnect_0_instr_lo_s1_byteenable;                  // mm_interconnect_0:instr_lo_s1_byteenable -> instr_lo:byteenable
+	wire          mm_interconnect_0_instr_lo_s1_write;                       // mm_interconnect_0:instr_lo_s1_write -> instr_lo:write
+	wire   [31:0] mm_interconnect_0_instr_lo_s1_writedata;                   // mm_interconnect_0:instr_lo_s1_writedata -> instr_lo:writedata
+	wire          mm_interconnect_0_instr_lo_s1_clken;                       // mm_interconnect_0:instr_lo_s1_clken -> instr_lo:clken
+	wire          mm_interconnect_0_instr_hi_s1_chipselect;                  // mm_interconnect_0:instr_hi_s1_chipselect -> instr_hi:chipselect
+	wire   [31:0] mm_interconnect_0_instr_hi_s1_readdata;                    // instr_hi:readdata -> mm_interconnect_0:instr_hi_s1_readdata
+	wire    [9:0] mm_interconnect_0_instr_hi_s1_address;                     // mm_interconnect_0:instr_hi_s1_address -> instr_hi:address
+	wire    [3:0] mm_interconnect_0_instr_hi_s1_byteenable;                  // mm_interconnect_0:instr_hi_s1_byteenable -> instr_hi:byteenable
+	wire          mm_interconnect_0_instr_hi_s1_write;                       // mm_interconnect_0:instr_hi_s1_write -> instr_hi:write
+	wire   [31:0] mm_interconnect_0_instr_hi_s1_writedata;                   // mm_interconnect_0:instr_hi_s1_writedata -> instr_hi:writedata
+	wire          mm_interconnect_0_instr_hi_s1_clken;                       // mm_interconnect_0:instr_hi_s1_clken -> instr_hi:clken
 	wire    [1:0] hps_0_h2f_lw_axi_master_awburst;                           // hps_0:h2f_lw_AWBURST -> mm_interconnect_1:hps_0_h2f_lw_axi_master_awburst
 	wire    [3:0] hps_0_h2f_lw_axi_master_arlen;                             // hps_0:h2f_lw_ARLEN -> mm_interconnect_1:hps_0_h2f_lw_axi_master_arlen
 	wire    [3:0] hps_0_h2f_lw_axi_master_wstrb;                             // hps_0:h2f_lw_WSTRB -> mm_interconnect_1:hps_0_h2f_lw_axi_master_wstrb
@@ -368,8 +396,8 @@ module soc_system (
 	wire          irq_mapper_receiver1_irq;                                  // button_pio:irq -> [irq_mapper:receiver1_irq, irq_mapper_001:receiver1_irq]
 	wire          irq_mapper_receiver2_irq;                                  // dipsw_pio:irq -> [irq_mapper:receiver2_irq, irq_mapper_001:receiver2_irq]
 	wire          irq_mapper_receiver0_irq;                                  // jtag_uart:av_irq -> [irq_mapper:receiver0_irq, irq_mapper_001:receiver0_irq]
-	wire          rst_controller_reset_out_reset;                            // rst_controller:reset_out -> [ILC:reset_n, bank_a_im:reset, bank_a_re:reset, bank_b_im:reset, bank_b_re:reset, button_pio:reset_n, csr_bridge:reset, dipsw_pio:reset_n, irq_mapper:reset, jtag_uart:rst_n, led_pio:reset_n, mm_bridge_0:reset, mm_interconnect_0:bank_a_re_reset1_reset_bridge_in_reset_reset, mm_interconnect_1:mm_bridge_0_reset_reset_bridge_in_reset_reset, mm_interconnect_2:fpga_only_master_clk_reset_reset_bridge_in_reset_reset, mm_interconnect_2:mm_bridge_0_reset_reset_bridge_in_reset_reset, mm_interconnect_3:hps_only_master_clk_reset_reset_bridge_in_reset_reset, mm_interconnect_3:hps_only_master_master_translator_reset_reset_bridge_in_reset_reset, mm_interconnect_4:f2sdram_only_master_clk_reset_reset_bridge_in_reset_reset, mm_interconnect_4:f2sdram_only_master_master_translator_reset_reset_bridge_in_reset_reset, rst_translator:in_reset, sysid_qsys:reset_n]
-	wire          rst_controller_reset_out_reset_req;                        // rst_controller:reset_req -> [bank_a_im:reset_req, bank_a_re:reset_req, bank_b_im:reset_req, bank_b_re:reset_req, rst_translator:reset_req_in]
+	wire          rst_controller_reset_out_reset;                            // rst_controller:reset_out -> [ILC:reset_n, bank_a_im:reset, bank_a_re:reset, bank_b_im:reset, bank_b_re:reset, button_pio:reset_n, csr_bridge:reset, dipsw_pio:reset_n, instr_hi:reset, instr_lo:reset, irq_mapper:reset, jtag_uart:rst_n, led_pio:reset_n, mm_bridge_0:reset, mm_interconnect_0:bank_a_re_reset1_reset_bridge_in_reset_reset, mm_interconnect_1:mm_bridge_0_reset_reset_bridge_in_reset_reset, mm_interconnect_2:fpga_only_master_clk_reset_reset_bridge_in_reset_reset, mm_interconnect_2:mm_bridge_0_reset_reset_bridge_in_reset_reset, mm_interconnect_3:hps_only_master_clk_reset_reset_bridge_in_reset_reset, mm_interconnect_3:hps_only_master_master_translator_reset_reset_bridge_in_reset_reset, mm_interconnect_4:f2sdram_only_master_clk_reset_reset_bridge_in_reset_reset, mm_interconnect_4:f2sdram_only_master_master_translator_reset_reset_bridge_in_reset_reset, rst_translator:in_reset, sysid_qsys:reset_n]
+	wire          rst_controller_reset_out_reset_req;                        // rst_controller:reset_req -> [bank_a_im:reset_req, bank_a_re:reset_req, bank_b_im:reset_req, bank_b_re:reset_req, instr_hi:reset_req, instr_lo:reset_req, rst_translator:reset_req_in]
 	wire          rst_controller_001_reset_out_reset;                        // rst_controller_001:reset_out -> [mm_interconnect_0:hps_0_h2f_axi_master_agent_clk_reset_reset_bridge_in_reset_reset, mm_interconnect_1:hps_0_h2f_lw_axi_master_agent_clk_reset_reset_bridge_in_reset_reset, mm_interconnect_3:hps_0_f2h_axi_slave_agent_reset_sink_reset_bridge_in_reset_reset, mm_interconnect_4:hps_0_f2h_sdram0_data_translator_reset_reset_bridge_in_reset_reset]
 
 	interrupt_latency_counter #(
@@ -797,6 +825,48 @@ module soc_system (
 		.master_reset_reset   ()                                      // master_reset.reset
 	);
 
+	soc_system_instr_hi instr_hi (
+		.address     (mm_interconnect_0_instr_hi_s1_address),    //     s1.address
+		.clken       (mm_interconnect_0_instr_hi_s1_clken),      //       .clken
+		.chipselect  (mm_interconnect_0_instr_hi_s1_chipselect), //       .chipselect
+		.write       (mm_interconnect_0_instr_hi_s1_write),      //       .write
+		.readdata    (mm_interconnect_0_instr_hi_s1_readdata),   //       .readdata
+		.writedata   (mm_interconnect_0_instr_hi_s1_writedata),  //       .writedata
+		.byteenable  (mm_interconnect_0_instr_hi_s1_byteenable), //       .byteenable
+		.address2    (instr_hi_s2_address),                      //     s2.address
+		.chipselect2 (instr_hi_s2_chipselect),                   //       .chipselect
+		.clken2      (instr_hi_s2_clken),                        //       .clken
+		.write2      (instr_hi_s2_write),                        //       .write
+		.readdata2   (instr_hi_s2_readdata),                     //       .readdata
+		.writedata2  (instr_hi_s2_writedata),                    //       .writedata
+		.byteenable2 (instr_hi_s2_byteenable),                   //       .byteenable
+		.clk         (clk_clk),                                  //   clk1.clk
+		.reset       (rst_controller_reset_out_reset),           // reset1.reset
+		.reset_req   (rst_controller_reset_out_reset_req),       //       .reset_req
+		.freeze      (1'b0)                                      // (terminated)
+	);
+
+	soc_system_instr_lo instr_lo (
+		.address     (mm_interconnect_0_instr_lo_s1_address),    //     s1.address
+		.clken       (mm_interconnect_0_instr_lo_s1_clken),      //       .clken
+		.chipselect  (mm_interconnect_0_instr_lo_s1_chipselect), //       .chipselect
+		.write       (mm_interconnect_0_instr_lo_s1_write),      //       .write
+		.readdata    (mm_interconnect_0_instr_lo_s1_readdata),   //       .readdata
+		.writedata   (mm_interconnect_0_instr_lo_s1_writedata),  //       .writedata
+		.byteenable  (mm_interconnect_0_instr_lo_s1_byteenable), //       .byteenable
+		.address2    (instr_lo_s2_address),                      //     s2.address
+		.chipselect2 (instr_lo_s2_chipselect),                   //       .chipselect
+		.clken2      (instr_lo_s2_clken),                        //       .clken
+		.write2      (instr_lo_s2_write),                        //       .write
+		.readdata2   (instr_lo_s2_readdata),                     //       .readdata
+		.writedata2  (instr_lo_s2_writedata),                    //       .writedata
+		.byteenable2 (instr_lo_s2_byteenable),                   //       .byteenable
+		.clk         (clk_clk),                                  //   clk1.clk
+		.reset       (rst_controller_reset_out_reset),           // reset1.reset
+		.reset_req   (rst_controller_reset_out_reset_req),       //       .reset_req
+		.freeze      (1'b0)                                      // (terminated)
+	);
+
 	soc_system_jtag_uart jtag_uart (
 		.clk            (clk_clk),                                                   //               clk.clk
 		.rst_n          (~rst_controller_reset_out_reset),                           //             reset.reset_n
@@ -929,7 +999,21 @@ module soc_system (
 		.bank_b_re_s1_writedata                                           (mm_interconnect_0_bank_b_re_s1_writedata),  //                                                           .writedata
 		.bank_b_re_s1_byteenable                                          (mm_interconnect_0_bank_b_re_s1_byteenable), //                                                           .byteenable
 		.bank_b_re_s1_chipselect                                          (mm_interconnect_0_bank_b_re_s1_chipselect), //                                                           .chipselect
-		.bank_b_re_s1_clken                                               (mm_interconnect_0_bank_b_re_s1_clken)       //                                                           .clken
+		.bank_b_re_s1_clken                                               (mm_interconnect_0_bank_b_re_s1_clken),      //                                                           .clken
+		.instr_hi_s1_address                                              (mm_interconnect_0_instr_hi_s1_address),     //                                                instr_hi_s1.address
+		.instr_hi_s1_write                                                (mm_interconnect_0_instr_hi_s1_write),       //                                                           .write
+		.instr_hi_s1_readdata                                             (mm_interconnect_0_instr_hi_s1_readdata),    //                                                           .readdata
+		.instr_hi_s1_writedata                                            (mm_interconnect_0_instr_hi_s1_writedata),   //                                                           .writedata
+		.instr_hi_s1_byteenable                                           (mm_interconnect_0_instr_hi_s1_byteenable),  //                                                           .byteenable
+		.instr_hi_s1_chipselect                                           (mm_interconnect_0_instr_hi_s1_chipselect),  //                                                           .chipselect
+		.instr_hi_s1_clken                                                (mm_interconnect_0_instr_hi_s1_clken),       //                                                           .clken
+		.instr_lo_s1_address                                              (mm_interconnect_0_instr_lo_s1_address),     //                                                instr_lo_s1.address
+		.instr_lo_s1_write                                                (mm_interconnect_0_instr_lo_s1_write),       //                                                           .write
+		.instr_lo_s1_readdata                                             (mm_interconnect_0_instr_lo_s1_readdata),    //                                                           .readdata
+		.instr_lo_s1_writedata                                            (mm_interconnect_0_instr_lo_s1_writedata),   //                                                           .writedata
+		.instr_lo_s1_byteenable                                           (mm_interconnect_0_instr_lo_s1_byteenable),  //                                                           .byteenable
+		.instr_lo_s1_chipselect                                           (mm_interconnect_0_instr_lo_s1_chipselect),  //                                                           .chipselect
+		.instr_lo_s1_clken                                                (mm_interconnect_0_instr_lo_s1_clken)        //                                                           .clken
 	);
 
 	soc_system_mm_interconnect_1 mm_interconnect_1 (
