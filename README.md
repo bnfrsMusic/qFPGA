@@ -487,4 +487,4 @@ This makes it possible to compare simulation output, model output, and board out
 ---
 
 ## Acknowledgments
-
+I would like to express my special thanks to my project advisor, Dr. Anthony Choi, and to Dr. Anita Bhagat for their guidance and support throughout this project.
